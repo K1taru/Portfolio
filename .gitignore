@@ -1,6 +1,7 @@
 /Client/node_modules/
 /Client/.next/
 /Client/out/
+/Client/test-results/
 /Client/next-env.d.ts
 *.tsbuildinfo
 .env*

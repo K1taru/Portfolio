@@ -10,7 +10,7 @@ Portfolio has two independent deployments. Vercel builds from Git. The Pi downlo
 
 ## How a Pi release qualifies
 
-The hosted **Build portfolio / verify** job in `.github/workflows/ci.yml` checks PRs and pushes to `development` and `main`. It builds once with Node 26, tests the export and server, and publishes only on a successful first-attempt owner push to `main`. The artifact is `portfolio-<full-sha>-attempt-1`. Its files are the export at `Client/out/`, `scripts/serve.mjs`, and a manifest identifying the run, build settings and file digests. The Pi needs the Node runtime and Python 3.11+ standard library. All npm installation and compilation happen on the hosted runner.
+The hosted **Verify and package Portfolio / verify** job in `.github/workflows/ci.yml` checks PRs and pushes to `development` and `main`. It builds once with Node 26 and runs Jest and Playwright alongside the Node and Python test suites. Playwright serves the export with `scripts/serve.mjs`. CI publishes the tested build only on a successful first-attempt owner push to `main`. The artifact is `portfolio-<full-sha>-attempt-1`. Its files are the export at `Client/out/`, `scripts/serve.mjs`, and a manifest identifying the run, build settings and file digests. The Pi needs the Node runtime and Python 3.11+ standard library. All npm installation and compilation happen on the hosted runner.
 
 The puller checks current public `main`, workflow ID `330482427`, workflow path, source repository, both actors, event, branch, SHA, attempt and outcome. It downloads the single matching unexpired artifact by ID, uses a fresh unauthenticated request for the signed storage URL, checks the GitHub digest over the ZIP, and verifies its contents before installation. A failed first run or expired artifact needs a new reviewed commit. Temporary or invalid downloads leave the selected release in place. [Hosted workflow](https://github.com/K1taru/Portfolio/actions/workflows/ci.yml)
 
@@ -19,8 +19,9 @@ The puller checks current public `main`, workflow ID `330482427`, workflow path,
 Run from the repository root. Standalone tests use temporary directories, fake GitHub responses, and loopback listeners. The packaged server test starts Node through the same relative entry point and symlinked working directory as the app unit.
 
 ```bash
-(cd Client && nvm use && npm ci && npm run lint && npm run typecheck &&
-  SITE_URL=https://portfolio.k1taru.space SITE_INDEXABLE=true npm run build)
+(cd Client && nvm use && npm ci && npm run lint && npm run typecheck && npm run test:unit &&
+  SITE_URL=https://portfolio.k1taru.space SITE_INDEXABLE=true npm run build &&
+  npx playwright install --only-shell chromium && npm run test:e2e)
 nvm use 26
 node --test Client/tests/*.test.mjs scripts/*.test.mjs
 python3 -B -m unittest discover -s scripts/pi -p 'test_*.py'

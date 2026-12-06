@@ -1,4 +1,4 @@
-name: Build portfolio
+name: Verify and package Portfolio
 
 on:
   push:
@@ -28,11 +28,17 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npm run typecheck
+      - name: Run Jest unit tests
+        run: npm run test:unit
       - run: npm run build
       - run: node --test Client/tests/*.test.mjs scripts/*.test.mjs
         working-directory: .
       - run: python3 -m unittest discover -s scripts/pi -p 'test_*.py'
         working-directory: .
+      - name: Install Chromium for Playwright
+        run: npx playwright install --with-deps --only-shell chromium
+      - name: Run Playwright browser tests
+        run: npm run test:e2e
       - name: Prepare tested Pi release
         if: &publish >-
           github.repository == 'K1taru/Portfolio' && github.event_name == 'push' &&
