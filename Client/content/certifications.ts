@@ -26,6 +26,12 @@ export const credentialGroups: CredentialGroup[] = [
         date: 'July 12, 2026',
       },
       {
+        slug: 'student-development-program-sdp',
+        title: 'Student Development Program (SDP) Training Modules',
+        issuer: 'T.I.P. Career Center, Technological Institute of the Philippines, Manila',
+        date: 'December 3, 2026',
+      },
+      {
         slug: 'full-stack-web-development',
         title: 'The Complete Full-Stack Web Development Bootcamp',
         issuer: 'Udemy',
