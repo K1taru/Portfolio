@@ -34,23 +34,23 @@ export function AboutPage() {
           width={profile.portrait.width}
           height={profile.portrait.height}
           unoptimized
-          className="profile-image h-auto w-32 max-w-full rounded-2xl border border-divider bg-surface sm:w-full"
+          className="profile-image h-auto w-32 max-w-full rounded-[var(--radius-panel)] border border-divider bg-surface sm:w-full"
         />
       </header>
 
       <SectionLayout label="On this page" sections={sections}>
         <div className="grid gap-5 pb-[var(--section-space)]">
-          <section id="experience" className="panel-frame panel-pad grid gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:gap-10" aria-labelledby="experience-title" data-reveal="">
+          <section id="experience" className="panel-frame panel-pad grid gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] xl:gap-8" aria-labelledby="experience-title">
             <div>
               <span id="certifications" aria-hidden="true" className="block" />
               <h2 id="experience-title" className="section-title">Experience</h2>
             </div>
             <div className="max-w-[var(--prose-width)]">
-              <h3 className="text-2xl font-semibold">Education</h3>
+              <h3 className="card-title">Education</h3>
               <p className="mt-2 leading-relaxed text-muted">
                 {person.education}
               </p>
-              <h3 className="mt-8 text-2xl font-semibold">Project milestones</h3>
+              <h3 className="mt-8 card-title">Project milestones</h3>
               <ol className="mt-4 divide-y divide-divider border-y border-divider">
                 {milestones.map(({ year, summary }, index) => (
                   <li key={year} className="grid gap-2 py-4 sm:grid-cols-[3.5rem_minmax(0,1fr)] sm:gap-4">
@@ -72,12 +72,12 @@ export function AboutPage() {
             </div>
           </section>
 
-          <section id="leadership" className="panel-frame panel-pad grid gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:gap-10" aria-labelledby="leadership-title" data-reveal="">
+          <section id="leadership" className="panel-frame panel-pad grid gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] xl:gap-8" aria-labelledby="leadership-title">
             <h2 id="leadership-title" className="section-title">Leadership</h2>
             <ul className="max-w-[var(--prose-width)] space-y-4">
               {leadership.map(({ title, details }) => (
                 <li key={title}>
-                  <h3 className="font-semibold">{title}</h3>
+                  <h3 className="card-title">{title}</h3>
                   <p className="mt-1 text-muted">{details}</p>
                 </li>
               ))}
@@ -85,11 +85,11 @@ export function AboutPage() {
           </section>
 
           <section id="tools" className="py-4" aria-labelledby="tools-title">
-            <h2 id="tools-title" className="section-title" data-reveal="0">Skills and tools</h2>
+            <h2 id="tools-title" className="section-title">Skills and tools</h2>
             <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
-              {capabilities.map(({ label, description, skills }, index) => (
-                <div key={label} className="panel-frame panel-pad" data-reveal={index}>
-                  <h3 className="text-xl font-semibold">{label}</h3>
+              {capabilities.map(({ label, description, skills }) => (
+                <div key={label} className="panel-frame panel-pad">
+                  <h3 className="card-title">{label}</h3>
                   <p className="mt-2 leading-relaxed text-muted">{description}</p>
                   <SkillList skills={skills} label={label} />
                 </div>
@@ -97,7 +97,7 @@ export function AboutPage() {
             </div>
           </section>
 
-          <section id="roadmap" className="panel-frame panel-pad grid gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:gap-10" aria-labelledby="interests-title" data-reveal="">
+          <section id="roadmap" className="panel-frame panel-pad grid gap-4 xl:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] xl:gap-8" aria-labelledby="interests-title">
             <h2 id="interests-title" className="section-title">What I’m interested in</h2>
             <p className="max-w-[var(--prose-width)] self-center leading-relaxed text-muted">
               {about.interests}

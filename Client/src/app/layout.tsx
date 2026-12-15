@@ -27,10 +27,9 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={sourceSans.variable} data-scroll-behavior="smooth">
+    <html lang="en" className={sourceSans.variable}>
       <body className="flex min-h-screen flex-col bg-canvas text-ink antialiased">
         <a href="#main-content" className="skip-link">Skip to content</a>
-        <div className="ambient-interface" aria-hidden="true" />
         <SiteNav />
         <main id="main-content" tabIndex={-1} className="site-shell flex-1">
           {children}

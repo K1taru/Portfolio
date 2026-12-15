@@ -14,14 +14,14 @@ export function CertificationsPage() {
 
       <SectionLayout label="Certificate categories" sections={credentialGroups.map(({ id, title }) => ({ id, label: title }))}>
         <div className="divide-y divide-divider pb-[var(--section-space)]">
-          {credentialGroups.map(({ id, title, credentials }, index) => (
-            <section key={id} id={id} aria-labelledby={`${id}-title`} className="py-10 md:py-14">
-              <h2 id={`${id}-title`} className="section-title" data-reveal={index % 4}>{title}</h2>
+          {credentialGroups.map(({ id, title, credentials }) => (
+            <section key={id} id={id} aria-labelledby={`${id}-title`} className="py-[var(--section-gap)]">
+              <h2 id={`${id}-title`} className="section-title">{title}</h2>
               <ul className="credential-grid mt-6">
-                {credentials.map(({ slug, title, issuer, date }, cardIndex) => {
+                {credentials.map(({ slug, title, issuer, date }) => {
                   return (
-                    <li key={slug} className="min-w-0" data-reveal={cardIndex % 4}>
-                      <CertificateCard file={getCertificateImage(slug)} slug={slug} title={title} issuer={issuer} date={date} />
+                    <li key={slug} className="min-w-0">
+                      <CertificateCard image={getCertificateImage(slug)} slug={slug} title={title} issuer={issuer} date={date} />
                     </li>
                   )
                 })}

@@ -44,7 +44,7 @@ export function ProjectConstellation({ projects, visible, target, toolbar }: Pro
     <section id="project-map" className="project-constellation panel-frame" aria-labelledby="project-map-title">
       <header className="constellation-header">
         <div className="constellation-heading">
-          <h2 id="project-map-title">Project map</h2>
+          <h2 id="project-map-title" className="feature-title">Project map</h2>
           <p>Click a project to see my role and what I built.</p>
         </div>
         {toolbar}
@@ -64,7 +64,6 @@ export function ProjectConstellation({ projects, visible, target, toolbar }: Pro
               <circle cx="438" cy="238" r="210" />
               <path d="M438 18V458M218 238H658" />
             </g>
-            <path className="map-sweep" d="M44 496L836 44" pathLength="1" />
             {Array.from(connections, ([key, { from, to }]) => (
               <line key={key} className="map-connection" data-muted={!available.has(from.project.slug) || !available.has(to.project.slug)}
                 x1={from.x} y1={from.y} x2={to.x} y2={to.y} />
@@ -92,14 +91,14 @@ export function ProjectConstellation({ projects, visible, target, toolbar }: Pro
           <div className="map-inspector">
             <label className="map-mobile-picker">
               Choose a project
-              <select value={selected.slug} onChange={(event) => setInspected(event.target.value)}>
+              <select className="picker-select" value={selected.slug} onChange={(event) => setInspected(event.target.value)}>
                 {visible.map(({ slug, title }) => <option key={slug} value={slug}>{title}</option>)}
               </select>
             </label>
             <div id="project-map-details" aria-live="polite" aria-atomic="true">
               <div key={selected.slug} className="map-inspector-content">
                 <p className="panel-label">{projectDomains[selected.domain]}</p>
-                <h3>{selected.title}</h3>
+                <h3 className="card-title">{selected.title}</h3>
                 <p className="map-inspector-role">{selected.role} · {selected.year}</p>
                 <p className="map-inspector-summary">{selected.summary}</p>
                 <footer className="panel-actions">

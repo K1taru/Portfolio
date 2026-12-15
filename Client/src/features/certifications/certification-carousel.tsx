@@ -55,52 +55,52 @@ export function CertificationCarousel({ credentials }: { credentials: Omit<Certi
     delete event.currentTarget.dataset.dragging
   }
 
-  function move(direction: -1 | 1) {
+  function move(direction: -1 | 1, smooth: boolean) {
     const rail = track.current
     const item = rail?.querySelector<HTMLElement>('.certification-carousel-item')
     if (!rail || !item) return
     const gap = Number.parseFloat(getComputedStyle(rail).columnGap) || 0
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    rail.scrollBy({ left: direction * (item.offsetWidth + gap), behavior: reduceMotion ? 'auto' : 'smooth' })
+    const animate = smooth && !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    rail.scrollBy({ left: direction * (item.offsetWidth + gap), behavior: animate ? 'smooth' : 'instant' })
   }
 
   function handleKeyDown(event: KeyboardEvent<HTMLUListElement>) {
     if (event.target !== event.currentTarget || (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight')) return
     event.preventDefault()
-    move(event.key === 'ArrowLeft' ? -1 : 1)
+    move(event.key === 'ArrowLeft' ? -1 : 1, false)
   }
 
   return (
     <div className="certification-carousel">
       <p id="certification-carousel-help">Drag, swipe, or use the arrows to browse all {credentials.length} certifications.</p>
-      <div className="certification-carousel-rail">
-        <button className="certification-carousel-arrow" type="button" onClick={() => move(-1)} disabled={atStart} aria-label="Show previous certification">
+      <ul
+        ref={track}
+        className="certification-carousel-track"
+        aria-label="Certifications carousel"
+        aria-describedby="certification-carousel-help"
+        tabIndex={0}
+        onKeyDown={handleKeyDown}
+        onPointerDown={startDrag}
+        onPointerMove={dragTrack}
+        onPointerUp={endDrag}
+        onPointerCancel={endDrag}
+        onLostPointerCapture={endDrag}
+        onPointerLeave={endDrag}
+        onDragStart={(event) => {
+          if (!(event.target as Element).closest('dialog')) event.preventDefault()
+        }}
+      >
+        {credentials.map((credential) => (
+          <li key={credential.slug} className="certification-carousel-item">
+            <CertificateCard {...credential} compact />
+          </li>
+        ))}
+      </ul>
+      <div className="certification-carousel-controls">
+        <button className="icon-button" type="button" onClick={(event) => move(-1, event.detail > 0)} disabled={atStart} aria-label="Show previous certification">
           <DirectionIcon direction="left" />
         </button>
-        <ul
-          ref={track}
-          className="certification-carousel-track"
-          aria-label="Certifications carousel"
-          aria-describedby="certification-carousel-help"
-          tabIndex={0}
-          onKeyDown={handleKeyDown}
-          onPointerDown={startDrag}
-          onPointerMove={dragTrack}
-          onPointerUp={endDrag}
-          onPointerCancel={endDrag}
-          onLostPointerCapture={endDrag}
-          onPointerLeave={endDrag}
-          onDragStart={(event) => {
-            if (!(event.target as Element).closest('dialog')) event.preventDefault()
-          }}
-        >
-          {credentials.map((credential) => (
-            <li key={credential.slug} className="certification-carousel-item">
-              <CertificateCard {...credential} compact />
-            </li>
-          ))}
-        </ul>
-        <button className="certification-carousel-arrow" type="button" onClick={() => move(1)} disabled={atEnd} aria-label="Show next certification">
+        <button className="icon-button" type="button" onClick={(event) => move(1, event.detail > 0)} disabled={atEnd} aria-label="Show next certification">
           <DirectionIcon />
         </button>
       </div>

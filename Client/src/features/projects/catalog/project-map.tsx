@@ -21,14 +21,14 @@ function subscribeToLocation(callback: () => void) {
 function CatalogRows({ projects, target }: { projects: CatalogProject[]; target?: string }) {
   return (
     <ul className="catalog-rows">
-      {projects.map(({ slug, title, year, role, summary, repository, domain }, index) => (
-        <li key={slug} id={slug} className="catalog-row panel-frame panel-pad" data-catalog-target={slug === target ? '' : undefined} data-reveal={index % 3}>
-          <div className="catalog-meta">
+      {projects.map(({ slug, title, year, role, summary, repository, domain }) => (
+        <li key={slug} id={slug} className="catalog-row panel-frame panel-pad" data-catalog-target={slug === target ? '' : undefined}>
+          <div className="catalog-meta metadata">
             <time dateTime={String(year)}>{year}</time>
             <span className="panel-label">{projectDomains[domain]}</span>
           </div>
           <div>
-            <h2 className="catalog-title font-display">{title}</h2>
+            <h2 className="card-title">{title}</h2>
             <p className="catalog-role">{role}</p>
           </div>
           <p className="catalog-summary">{summary}</p>

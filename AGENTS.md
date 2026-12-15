@@ -16,7 +16,7 @@ This portfolio presents John Michael Garcia’s software and applied machine lea
 | [docs/](docs/) | Architecture, module guides, verification, and deployment |
 | [Server/](Server/) | Reserved for future backend work |
 
-Use Node.js 26 as specified in [Client/.nvmrc](Client/.nvmrc). The client uses React, TypeScript, and Tailwind CSS alongside feature CSS. Framer Motion supports page reveals and Three.js powers the optional 3D project view.
+Use Node.js 26 as specified in [Client/.nvmrc](Client/.nvmrc). The client uses React, TypeScript, and Tailwind CSS alongside feature CSS. React view transitions support route changes and Three.js powers the optional 3D project view.
 
 ## Development constraints
 

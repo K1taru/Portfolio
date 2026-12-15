@@ -42,7 +42,8 @@ export function SiteNav() {
       document.documentElement.style.setProperty('--header-height', `calc(${bar.offsetHeight}px + var(--header-offset))`)
       if (!heroTitle) return
 
-      const headerBottom = bar.offsetHeight + Number.parseFloat(getComputedStyle(bar).insetBlockStart)
+      const stickyOffset = Number.parseFloat(getComputedStyle(bar).insetBlockStart) || 0
+      const headerBottom = bar.offsetHeight + stickyOffset
       const updateWordmark = (titleBottom: number) => {
         bar.toggleAttribute('data-hero-name-passed', titleBottom <= headerBottom)
       }

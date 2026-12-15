@@ -11,7 +11,7 @@ import './reading.css'
 
 function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
-    <section id={id} className="reader-section" data-reveal="">
+    <section id={id} className="reader-section">
       <h2 className="section-title">{title}</h2>
       {children}
     </section>
@@ -56,7 +56,7 @@ export function CaseStudy({ project }: { project: Project }) {
           {hasEvidence && (
             <dl className="evidence-grid">
               {project.metrics.map(({ label, value, qualifier }) => (
-                <div className="panel-frame" key={label}>
+                <div className="panel-frame panel-pad" key={label}>
                   <dt>{label}</dt>
                   <dd className="evidence-value is-metric">{value}</dd>
                   {qualifier && <dd className="evidence-qualifier">{qualifier}</dd>}
@@ -84,7 +84,7 @@ export function CaseStudy({ project }: { project: Project }) {
         </Section>
       )}
       {project.video && (
-        <video controls preload="none" src={project.video.src} poster={project.video.poster} width={project.video.width} height={project.video.height} aria-label={project.video.title} className="h-auto w-full rounded-2xl" data-reveal="">
+        <video controls preload="none" src={project.video.src} poster={project.video.poster} width={project.video.width} height={project.video.height} aria-label={project.video.title} className="h-auto w-full rounded-[var(--radius-media)]">
           <track kind="captions" src={project.video.captionTrack} srcLang="en" label="English" default />
         </video>
       )}
@@ -116,11 +116,11 @@ export function CaseStudy({ project }: { project: Project }) {
         </div>
       </header>
 
-      <dl className="project-details panel-frame">
-        <div><dt>My role</dt><dd>{project.role}</dd></div>
-        {project.team && <div><dt>Team</dt><dd>{project.team}</dd></div>}
-        <div><dt>Year</dt><dd><time dateTime={String(project.year)}>{project.year}</time></dd></div>
-        {project.skills.length > 0 && <div><dt>Tools</dt><dd>{project.skills.join(', ')}</dd></div>}
+      <dl className="project-details panel-frame panel-pad">
+        <div><dt className="panel-label">My role</dt><dd>{project.role}</dd></div>
+        {project.team && <div><dt className="panel-label">Team</dt><dd>{project.team}</dd></div>}
+        <div><dt className="panel-label">Year</dt><dd><time dateTime={String(project.year)}>{project.year}</time></dd></div>
+        {project.skills.length > 0 && <div><dt className="panel-label">Tools</dt><dd>{project.skills.join(', ')}</dd></div>}
       </dl>
 
       {sections.length > 0 ? (

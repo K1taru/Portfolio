@@ -18,9 +18,9 @@ Certifications presents credentials, academic honors, courses, and events. Home 
 
 ## Behavior and constraints
 
-Full-size certificates use `/media/certifications/<slug>.webp`. If a full image exists, supply a matching `<slug>-thumb.webp` in the same directory because the card derives the thumbnail URL. Without a full image the card shows an emblem, title, issuer, and date.
+Full-size certificates use `/media/certifications/<slug>.webp`. Place a matching `<slug>-thumb.webp` in the same directory for a smaller preview. The card uses the full image as a fallback when the thumbnail is missing. Without a full image the card shows an emblem, title, issuer, and date.
 
-Image links open a native dialog when supported and keep a direct-image destination. Closing the dialog restores focus to the trigger. Carousel controls honor reduced motion when scrolling.
+Image links open a native dialog when supported and keep a direct-image destination. Closing the dialog restores focus to the trigger. The carousel keeps full titles and issuers visible. Keyboard input and reduced-motion preferences use immediate scrolling.
 
 ## Common development tasks
 

@@ -19,11 +19,11 @@ export function ProjectGallery({ images, title }: { images: GalleryImage[]; titl
   const pointerStart = useRef<{ x: number; scrollLeft: number } | null>(null)
   const isCarousel = images.length > 1
 
-  function showImage(index: number) {
+  function showImage(index: number, smooth: boolean) {
     const nextIndex = (index + images.length) % images.length
     setActiveIndex(nextIndex)
-    const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
-    stage.current?.scrollTo({ left: stage.current.clientWidth * nextIndex, behavior })
+    const animate = smooth && !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    stage.current?.scrollTo({ left: stage.current.clientWidth * nextIndex, behavior: animate ? 'smooth' : 'instant' })
   }
 
   function finishDrag(event: PointerEvent<HTMLDivElement>) {
@@ -39,8 +39,8 @@ export function ProjectGallery({ images, title }: { images: GalleryImage[]; titl
         <div ref={stage} className="project-gallery-track" tabIndex={isCarousel ? 0 : undefined} data-dragging={isDragging || undefined}
         onKeyDown={(event) => {
           if (!isCarousel) return
-          if (event.key === 'ArrowLeft') { event.preventDefault(); showImage(activeIndex - 1) }
-          if (event.key === 'ArrowRight') { event.preventDefault(); showImage(activeIndex + 1) }
+          if (event.key === 'ArrowLeft') { event.preventDefault(); showImage(activeIndex - 1, false) }
+          if (event.key === 'ArrowRight') { event.preventDefault(); showImage(activeIndex + 1, false) }
         }}
         onPointerDown={(event) => {
           if (!isCarousel) return
@@ -67,10 +67,10 @@ export function ProjectGallery({ images, title }: { images: GalleryImage[]; titl
         ))}
         </div>
         {isCarousel && <>
-          <button className="project-gallery-control project-gallery-control-previous" type="button" aria-label="Show previous screenshot" onClick={() => showImage(activeIndex - 1)}>
+          <button className="icon-button project-gallery-control project-gallery-control-previous" type="button" aria-label="Show previous screenshot" onClick={(event) => showImage(activeIndex - 1, event.detail > 0)}>
             <DirectionIcon direction="left" />
           </button>
-          <button className="project-gallery-control project-gallery-control-next" type="button" aria-label="Show next screenshot" onClick={() => showImage(activeIndex + 1)}>
+          <button className="icon-button project-gallery-control project-gallery-control-next" type="button" aria-label="Show next screenshot" onClick={(event) => showImage(activeIndex + 1, event.detail > 0)}>
             <DirectionIcon />
           </button>
         </>}
@@ -79,7 +79,7 @@ export function ProjectGallery({ images, title }: { images: GalleryImage[]; titl
         <div className="project-gallery-thumbnails" aria-label="Choose a screenshot">
           {images.map((image, index) => (
             <button key={image.src} type="button" aria-label={`Show screenshot ${index + 1}: ${image.alt}`}
-              aria-pressed={index === activeIndex} onClick={() => showImage(index)}>
+              aria-pressed={index === activeIndex} onClick={(event) => showImage(index, event.detail > 0)}>
               <Image src={image.src} alt="" fill loader={projectImageLoader(image.width)} draggable={false} sizes="128px" />
             </button>
           ))}

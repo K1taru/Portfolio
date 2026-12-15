@@ -7,11 +7,11 @@ import { DirectionIcon } from '@/components/direction-icon'
 import './certifications.css'
 
 export type CertificateCardProps = Credential & {
-  file?: string
+  image?: { file: string; thumbnail: string }
   compact?: boolean
 }
 
-export function CertificateCard({ file, slug, title, issuer, date, compact = false }: CertificateCardProps) {
+export function CertificateCard({ image, slug, title, issuer, date, compact = false }: CertificateCardProps) {
   const dialog = useRef<HTMLDialogElement>(null)
   const trigger = useRef<HTMLAnchorElement>(null)
 
@@ -32,10 +32,10 @@ export function CertificateCard({ file, slug, title, issuer, date, compact = fal
   }
 
   return (
-    <article className={`panel-frame certificate-card${compact ? ' certificate-card-compact' : ''}`}>
-      {file ? (
-        <a href={file} className="certificate-thumbnail" onClick={open} aria-haspopup="dialog" aria-label={`Enlarge certificate for ${title}`}>
-          <Image src={file.replace(/\.webp$/, '-thumb.webp')} alt="" fill unoptimized loading="lazy" />
+    <article className={`panel-frame panel-pad certificate-card${compact ? ' certificate-card-compact' : ''}`}>
+      {image ? (
+        <a href={image.file} className="certificate-thumbnail" onClick={open} aria-haspopup="dialog" aria-label={`Enlarge certificate for ${title}`}>
+          <Image src={image.thumbnail} alt="" fill unoptimized loading="lazy" />
         </a>
       ) : (
         <div className="certificate-emblem" aria-hidden="true">
@@ -45,19 +45,19 @@ export function CertificateCard({ file, slug, title, issuer, date, compact = fal
         </div>
       )}
       <header className="certificate-card-heading">
-        <p className="panel-label" title={compact ? issuer : undefined}>{issuer}</p>
-        <h3 title={compact ? title : undefined}>{title}</h3>
+        <p className="panel-label">{issuer}</p>
+        <h3 className="card-title">{title}</h3>
       </header>
       <dl className="certificate-details">
-        <div><dt>Issued</dt><dd>{date}</dd></div>
+        <div><dt className="metadata">Issued</dt><dd>{date}</dd></div>
       </dl>
-      {file && <footer className="panel-actions">
-        <a href={file} className="text-link" onClick={open} aria-haspopup="dialog">
+      {image && <footer className="panel-actions">
+        <a href={image.file} className="text-link" onClick={open} aria-haspopup="dialog">
           View certificate<span className="sr-only"> for {title}</span> <DirectionIcon />
         </a>
       </footer>}
 
-      {file && <dialog
+      {image && <dialog
         ref={dialog}
         className="certificate-dialog"
         aria-labelledby={`${slug}-dialog-title`}
@@ -69,21 +69,21 @@ export function CertificateCard({ file, slug, title, issuer, date, compact = fal
         <div className="certificate-dialog-panel">
           <header className="certificate-dialog-header">
             <div>
-              <h2 id={`${slug}-dialog-title`}>{title}</h2>
+              <h2 className="card-title" id={`${slug}-dialog-title`}>{title}</h2>
               <p>{issuer} · {date}</p>
             </div>
-            <button type="button" className="certificate-close" onClick={close} autoFocus aria-label={`Close ${title} certificate`}>
-              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+            <button type="button" className="icon-button" onClick={close} autoFocus aria-label={`Close ${title} certificate`}>
+              <svg className="direction-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none">
                 <path d="M6 6l12 12M18 6 6 18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
               </svg>
             </button>
           </header>
           <div className="certificate-dialog-image">
-            <Image src={file} alt={`${title} certificate issued by ${issuer}`} fill unoptimized className="object-contain" />
+            <Image src={image.file} alt={`${title} certificate issued by ${issuer}`} fill unoptimized className="object-contain" />
           </div>
           <footer className="certificate-dialog-footer">
             <p>Press Esc or click outside the certificate to close.</p>
-            <a href={file} target="_blank" rel="noreferrer" className="text-link">
+            <a href={image.file} target="_blank" rel="noreferrer" className="text-link">
               Open full size <DirectionIcon direction="external" />
             </a>
           </footer>

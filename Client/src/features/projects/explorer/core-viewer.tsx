@@ -117,7 +117,7 @@ export function CoreViewer({ model }: { model?: string }) {
           }} />
       </div>
       <div className="core-caption">
-        {showModel && <h3>Project model</h3>}
+        {showModel && <h3 className="card-title">Project model</h3>}
         {showModel && ready && <p id="core-instructions">Drag or use the arrow keys to rotate.</p>}
         {status === 'failed' && <p>Static view</p>}
         {status === 'idle' && <button type="button" className="core-activate text-link" onClick={() => {

@@ -1,3 +1,4 @@
+import { DirectionIcon } from '@/components/direction-icon'
 import { person } from '@content/profile'
 import { PageMotion } from '@/components/page-motion'
 import './contact.css'
@@ -37,7 +38,7 @@ export function ContactPage() {
           <section className="panel-frame panel-pad contact-email" aria-labelledby="contact-email-title">
             <div>
               <p className="panel-label">Start a conversation</p>
-              <h2 id="contact-email-title" className="contact-heading mt-3">A good idea starts with hello.</h2>
+              <h2 id="contact-email-title" className="feature-title mt-3">A good idea starts with hello.</h2>
               <p className="mt-4 text-muted">For project details and opportunities, send me an email.</p>
             </div>
             <div className="contact-email-action">
@@ -60,16 +61,16 @@ export function ContactPage() {
             {channels.map(({ label, href, action, description }) => (
               <a key={label} href={href} className="panel-frame panel-pad contact-channel">
                 <p className="panel-label">{label}</p>
-                <h2 className="contact-heading mt-3">{action}</h2>
+                <h2 className="card-title mt-3">{action}</h2>
                 <p className="mt-3 text-muted">{description}</p>
-                <span className="contact-channel-action">Visit {label}<span className="contact-channel-line" aria-hidden="true" /></span>
+                <span className="contact-channel-action">Visit {label}<DirectionIcon direction="external" /></span>
               </a>
             ))}
           </div>
         </div>
 
-        <section className="contact-brief" aria-labelledby="contact-brief-title" data-reveal="0">
-          <h2 id="contact-brief-title" className="contact-heading">What’s on your mind?</h2>
+        <section className="contact-brief" aria-labelledby="contact-brief-title">
+          <h2 id="contact-brief-title" className="section-title">What’s on your mind?</h2>
           <div>
             <p className="text-muted">A little context helps me understand where I can contribute. When you reach out, feel free to include:</p>
             <ul className="contact-brief-list">
