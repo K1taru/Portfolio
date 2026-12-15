@@ -1,33 +1,25 @@
 # Portfolio architecture
 
-## Application
+## Application boundaries
 
-Next.js App Router builds the site to `Client/out/`.
+The Next.js App Router exports the portfolio and its assets to `Client/out/`.
+[Next.js configuration](../Client/next.config.ts) enables static export and trailing slashes.
 
-- `Client/src/app/` contains routes, layouts, and global styles.
-- `Client/src/features/` contains the views, styles, and logic for home, About,
-  certifications, and projects. The projects feature owns the content loader,
-  URL helpers, catalog and map, case studies and notes, and homepage explorer.
-- `Client/src/components/` contains shared UI such as navigation, page motion,
-  section layouts, and links.
+| Layer | Responsibility |
+| --- | --- |
+| [Routes](../Client/src/app/) | Connect page URLs to feature views and generate page metadata and discovery files. The [app shell guide](app-shell.md) covers the layout shared across routes. |
+| [Features](../Client/src/features/) | Own the views, styles, and behavior for Home, About, Projects, Certifications, and Contact. |
+| [Shared UI](../Client/src/components/) | Provides navigation, section layouts, page motion, and reusable links. |
+| [Content](../Client/content/) and [public assets](../Client/public/) | Supply the typed data, Markdown, and media that feed the pages. See [content and discovery](content-and-discovery.md). |
 
-## Content
+## Build and browser
 
-Start in `Client/content/` to edit the portfolio. Edit `profile.ts` for
-profile details, `about.ts` for About copy and milestones, `skills.ts` for the
-skills shown on Home and About, and `certifications.ts` for certificates.
-Certificate images use the certificate slug under `Client/public/media/certifications/`.
+The build reads the content, validates published projects and their media references, and enumerates the project pages with `generateStaticParams`. The same project data feeds the homepage and discovery files. Client components receive prepared data and handle browser interactions such as filtering, carousels, and the 3D viewer.
 
-Each project has a Markdown case study and can have technical notes. Folder
-and file names determine their URLs. The build validates published frontmatter
-and generates the static pages and discovery files. Add old URLs to
-`retired-projects.ts` to export retirement notices. See the
-[project authoring guide](../Client/content/projects/README.md).
+Home composes previews from Projects and Certifications. Projects also provides the links used by About and the discovery outputs. Their module guides describe these boundaries and verification steps. Start with the [task map](../AGENTS.md#choose-context-by-task).
 
-## Deployment
+## Hosting and legacy
 
-The Raspberry Pi serves the primary site through a small Node.js static server.
-Vercel serves an independent copy of the static pages and their media. See the
-[deployment guide](deployment.md).
+The Raspberry Pi serves the primary site through [the Node static server](../scripts/serve.mjs). Vercel serves an independent static build. Follow the [deployment guide](deployment.md) for environment settings, release qualification, and recovery.
 
-Use `ARCHIVE/` to recover approved content, media, and old URLs.
+[Server/](../Server/) is reserved for future backend work. Use `ARCHIVE/`, when available locally, to recover approved legacy content, media, and URLs.

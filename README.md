@@ -57,11 +57,13 @@ npm run typecheck
 npm run build
 ```
 
-The build writes the static site to `Client/out/`. From the repository root, `node --test` checks project content and the static server. GitHub Actions runs these checks on pull requests and pushes to `development` and `main`.
+The build writes the static site to `Client/out/`. The [testing guide](docs/testing.md) lists the scoped Node test command, its prerequisites, and the other checks GitHub Actions runs on pull requests and pushes to `development` and `main`.
 
-## Content and deployment
+## Contributor guides
 
-- [Portfolio architecture](docs/architecture.md) explains the application layout and content files.
+- [Repository instructions](AGENTS.md) map common development tasks to the relevant guides.
+- [Portfolio architecture](docs/architecture.md) explains the application boundaries and how the static site is built.
+- [Design conventions](DESIGN.md) describe the visual system, interactions, and motion.
 - [Project authoring guide](Client/content/projects/README.md) covers case studies, notes, media, and retired URLs.
 - [Deployment guide](docs/deployment.md) covers the Raspberry Pi static server, Vercel, and build-time settings. Start from the repository's `.env.example` when preparing a deployment.
 
