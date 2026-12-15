@@ -31,4 +31,4 @@ Build the site and open `/about/` and `/about/#tools` directly. Check that secti
 
 ## Related documentation
 
-See [content and discovery](../content-and-discovery.md), [design](../../DESIGN.md), and [testing](../testing.md).
+See [content and discovery](../content-and-discovery.md), [design](../DESIGN.md), and [testing](../testing.md).

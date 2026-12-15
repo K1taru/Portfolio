@@ -13,7 +13,7 @@ This portfolio presents John Michael Garcia’s software and applied machine lea
 | [Client/public/](Client/public/) | Published media, fonts, and other static assets |
 | [Client/tests/](Client/tests/) | Project content, unit, and browser tests |
 | [scripts/](scripts/) | Node static server, Raspberry Pi release tooling, and their tests |
-| [docs/](docs/) | Architecture, module guides, verification, and deployment |
+| [docs/](docs/) | Architecture, design, module guides, verification, and deployment |
 | [Server/](Server/) | Reserved for future backend work |
 
 Use Node.js 26 as specified in [Client/.nvmrc](Client/.nvmrc). The client uses React, TypeScript, and Tailwind CSS alongside feature CSS. React view transitions support route changes and Three.js powers the optional 3D project view.
@@ -32,18 +32,18 @@ Start here and read the guides for the task at hand. For work spanning features,
 
 | Task | Read |
 | --- | --- |
-| Change homepage composition or hero | [Home](docs/modules/home.md) and [Design](DESIGN.md) |
+| Change homepage composition or hero | [Home](docs/modules/home.md) and [Design](docs/DESIGN.md) |
 | Edit About copy, milestones, or skills | [About](docs/modules/about.md) and [Content and discovery](docs/content-and-discovery.md) |
-| Change the project catalog, map, or reading views | [Projects](docs/modules/projects.md) and [Design](DESIGN.md) |
-| Change the homepage project explorer | [Projects](docs/modules/projects.md), [Home](docs/modules/home.md), and [Design](DESIGN.md) |
+| Change the project catalog, map, or reading views | [Projects](docs/modules/projects.md) and [Design](docs/DESIGN.md) |
+| Change the homepage project explorer | [Projects](docs/modules/projects.md), [Home](docs/modules/home.md), and [Design](docs/DESIGN.md) |
 | Add, update, or retire a published project | [Projects](docs/modules/projects.md) and [Project authoring guide](Client/content/projects/README.md) |
-| Add credentials or change the credential carousel | [Certifications](docs/modules/certifications.md). For carousel placement or presentation, also read [Home](docs/modules/home.md) and [Design](DESIGN.md). |
+| Add credentials or change the credential carousel | [Certifications](docs/modules/certifications.md). For carousel placement or presentation, also read [Home](docs/modules/home.md) and [Design](docs/DESIGN.md). |
 | Update contact details or channels | [Contact](docs/modules/contact.md) and [Content and discovery](docs/content-and-discovery.md) |
-| Change shared navigation, layout, or page transitions | [App shell](docs/app-shell.md) and [Design](DESIGN.md) |
+| Change shared navigation, layout, or page transitions | [App shell](docs/app-shell.md) and [Design](docs/DESIGN.md) |
 | Change metadata, indexability, or discovery files | [Content and discovery](docs/content-and-discovery.md) |
 | Change tests or CI verification | [Testing](docs/testing.md) |
 | Change deployment or the static server | [Deployment](docs/deployment.md) and [Testing](docs/testing.md) |
-| Add a feature or change application boundaries | [Architecture](docs/architecture.md), affected module guides, and [Design](DESIGN.md) if the interface changes |
+| Add a feature or change application boundaries | [Architecture](docs/architecture.md), affected module guides, and [Design](docs/DESIGN.md) if the interface changes |
 
 ## Verify changes
 
@@ -61,7 +61,7 @@ Use the [testing guide](docs/testing.md) for focused checks, suite prerequisites
 
 - Update affected guides in the same change whenever implementation makes them inaccurate.
 - Add a guide under `docs/modules/` and register it in the task table when introducing a feature module.
-- Update [Design](DESIGN.md) when a change establishes a reusable visual, interaction, or motion convention.
+- Update [Design](docs/DESIGN.md) when a change establishes a reusable visual, interaction, or motion convention.
 - Give each topic one authoritative guide and link to it from related pages. Describe durable behavior and ownership.
 - Keep temporary plans, work logs, credentials, generated output, and speculative features outside these guides.
 

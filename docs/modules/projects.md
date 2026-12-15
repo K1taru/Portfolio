@@ -43,7 +43,7 @@ Projects lets visitors discover work by domain, preview projects on Home, and re
 
 ### Homepage explorer
 
-[Explorer components](../../Client/src/features/projects/explorer/) use a button list or narrow-screen select. A project with a still preview and no model shows its image and caption. Other projects use the lazy 3D viewer with a model or the built-in core scene. Preserve the case study link regardless of visual loading or failure. See [Design](../../DESIGN.md#motion-and-transitions) for motion and fallback behavior.
+[Explorer components](../../Client/src/features/projects/explorer/) use a button list or narrow-screen select. A project with a still preview and no model shows its image and caption. Other projects use the lazy 3D viewer with a model or the built-in core scene. Preserve the case study link regardless of visual loading or failure. See [Design](../DESIGN.md#motion) for motion and fallback behavior.
 
 ### Case studies, notes, and galleries
 
@@ -61,4 +61,4 @@ Run the [project content tests and static build](../testing.md). On the export, 
 
 ## Related documentation
 
-See [project authoring](../../Client/content/projects/README.md), [content and discovery](../content-and-discovery.md), and [design](../../DESIGN.md).
+See [project authoring](../../Client/content/projects/README.md), [content and discovery](../content-and-discovery.md), and [design](../DESIGN.md).

@@ -31,4 +31,4 @@ Run the [browser suite](../testing.md#choose-checks-for-the-change) against the 
 
 ## Related documentation
 
-See [content and discovery](../content-and-discovery.md) and [design](../../DESIGN.md).
+See [content and discovery](../content-and-discovery.md) and [design](../DESIGN.md).

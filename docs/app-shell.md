@@ -7,7 +7,7 @@ The app shell provides landmarks, primary navigation, typography, and page trans
 - [Root layout](../Client/src/app/layout.tsx) loads local Source Sans 3 and global CSS. It renders the site header, a skip link to `#main-content`, a main landmark, and a footer with shared contact links.
 - [SiteNav](../Client/src/components/site-nav.tsx) handles route and fragment awareness, including the Skills link into About. Check both path and hash states when editing navigation.
 - [SectionLayout](../Client/src/components/section-layout.tsx) pairs content with [SectionMenu](../Client/src/components/section-menu.tsx). The menu links to section IDs and marks the active location. Keep those IDs stable when rearranging sections.
-- [Global CSS](../Client/src/app/globals.css) maps [design tokens](../Client/src/app/design-tokens.css) to the Tailwind theme and defines shared UI classes and navigation breakpoints. Keep page-specific styling with its feature. Follow the shared [design conventions](../DESIGN.md) when changing either.
+- [Global CSS](../Client/src/app/globals.css) maps [design tokens](../Client/src/app/design-tokens.css) to the Tailwind theme and defines shared UI classes and navigation breakpoints. Keep page-specific styling with its feature. Follow the shared [design conventions](DESIGN.md) when changing either.
 
 ## Route motion and fallbacks
 

@@ -23,7 +23,7 @@ Preserve the hero’s link to `#projects`, the Skills link to `/about/#tools`, a
 ## Common development tasks
 
 - Update hero or summary copy in its source file under [Client/content](../../Client/content/) when shared with other routes. Edit the feature view for Home-specific copy and composition.
-- Adjust the feature CSS for Home-specific layout. Use the [design guide](../../DESIGN.md) for shared tokens and motion.
+- Adjust the feature CSS for Home-specific layout. Use the [design guide](../DESIGN.md) for shared tokens and motion.
 - For project previews or credential content, follow their module guides before editing the underlying data.
 
 ## Verification

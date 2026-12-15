@@ -33,4 +33,4 @@ Check `/certifications/` and the Home carousel after building. Confirm credentia
 
 ## Related documentation
 
-See [content and discovery](../content-and-discovery.md), [design](../../DESIGN.md), and [testing](../testing.md).
+See [content and discovery](../content-and-discovery.md), [design](../DESIGN.md), and [testing](../testing.md).

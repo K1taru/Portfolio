@@ -4,7 +4,7 @@ The portfolio uses a dark canvas, a subtle grid, and teal accents. Source Sans 3
 
 ## Shared tokens
 
-[Design tokens](Client/src/app/design-tokens.css) define colors, typography, spacing, proportions, and motion. [Global CSS](Client/src/app/globals.css) exposes reusable styles and semantic Tailwind colors. Use Tailwind for local composition and feature CSS for selectors specific to a component or layout.
+[Design tokens](../Client/src/app/design-tokens.css) define colors, typography, spacing, proportions, and motion. [Global CSS](../Client/src/app/globals.css) exposes reusable styles and semantic Tailwind colors. Use Tailwind for local composition and feature CSS for selectors specific to a component or layout.
 
 | Role | Convention |
 | --- | --- |
@@ -27,9 +27,9 @@ The portfolio uses a dark canvas, a subtle grid, and teal accents. Source Sans 3
 | Behavior | Convention |
 | --- | --- |
 | Press and state feedback | 120ms for a subtle press scale and 160ms for color, border, or opacity. Gate hover effects to precise hover-capable pointers. |
-| Route transitions | [PageMotion](Client/src/components/page-motion.tsx) uses a 160ms fade out and 240ms fade in. Content is visible at first render and while scrolling. |
+| Route transitions | [PageMotion](../Client/src/components/page-motion.tsx) uses a 160ms fade out and 240ms fade in. Content is visible at first render and while scrolling. |
 | Overlays | Use a 220ms ease-out entrance for the certificate dialog. |
 | Carousels and galleries | Pointer-initiated scrolling can be smooth. Keyboard input and reduced-motion preferences use immediate scrolling. |
 | 3D preview | Load the scene lazily and require activation on coarse pointers or narrow viewports. Ambient movement runs only when the scene is visible, the tab is active, and reduced motion is disabled. A static poster covers WebGL failure and the no-script view. |
 
-Use motion to confirm an action or help visitors track a change. Keep repeated selection immediate, use opacity and transform for transitions, and honor reduced motion. See [App shell](docs/app-shell.md) for implementation ownership and [Testing](docs/testing.md) for verification.
+Use motion to confirm an action or help visitors track a change. Keep repeated selection immediate, use opacity and transform for transitions, and honor reduced motion. See [App shell](app-shell.md) for implementation ownership and [Testing](testing.md) for verification.
