@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 
-test('browse projects by domain and open a technical note', async ({ page }) => {
+test('browse projects by domain and open a technical note', { tag: '@desktop' }, async ({ page }) => {
   await page.goto('/')
   const navigation = page.getByRole('navigation', { name: 'Main navigation' })
   const projects = navigation.getByRole('link', { name: 'Projects', exact: true })
@@ -31,7 +31,7 @@ test('browse projects by domain and open a technical note', async ({ page }) => 
   await expect(page.getByRole('heading', { name: 'Technical notes' })).toBeVisible()
 })
 
-test('find contact details from the main navigation', async ({ page }) => {
+test('find contact details from the main navigation', { tag: '@desktop' }, async ({ page }) => {
   await page.goto('/')
   const navigation = page.getByRole('navigation', { name: 'Main navigation' })
   const contact = navigation.getByRole('link', { name: 'Contact', exact: true })
@@ -43,7 +43,7 @@ test('find contact details from the main navigation', async ({ page }) => {
   await expect(page.getByRole('link', { name: /Explore my GitHub/ })).toHaveAttribute('href', 'https://github.com/K1taru')
 })
 
-test('recover from an unknown project URL', async ({ page }) => {
+test('recover from an unknown project URL', { tag: '@desktop' }, async ({ page }) => {
   const response = await page.goto('/projects/unknown-playwright-project/')
   expect(response?.status()).toBe(404)
   await expect(page.getByRole('heading', { level: 1, name: 'Page not found' })).toBeVisible()

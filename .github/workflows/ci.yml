@@ -35,13 +35,23 @@ jobs:
         working-directory: .
       - run: python3 -m unittest discover -s scripts/pi -p 'test_*.py'
         working-directory: .
-      - name: Install Chromium for Playwright
-        run: npx playwright install --with-deps --only-shell chromium
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps chromium firefox webkit
       - name: Run Playwright browser tests
-        run: npm run test:e2e
+        id: browsers
+        run: npm run test:e2e -- --reporter=list,./playwright-coverage.cjs
+      - name: Save failed browser screenshots and traces
+        if: failure() && steps.browsers.outcome == 'failure'
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-failures-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            Client/test-results/**/*.png
+            Client/test-results/**/trace.zip
+          retention-days: 7
       - name: Prepare tested Pi release
         if: &publish >-
-          github.repository == 'K1taru/Portfolio' && github.event_name == 'push' &&
+          success() && github.repository == 'K1taru/Portfolio' && github.event_name == 'push' &&
           github.ref == 'refs/heads/main' && github.actor == 'K1taru' &&
           github.triggering_actor == 'K1taru' && github.run_attempt == '1'
         working-directory: .

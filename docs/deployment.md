@@ -21,7 +21,7 @@ Run from the repository root. Standalone tests use temporary directories, fake G
 ```bash
 (cd Client && nvm use && npm ci && npm run lint && npm run typecheck && npm run test:unit &&
   SITE_URL=https://portfolio.k1taru.space SITE_INDEXABLE=true npm run build &&
-  npx playwright install --only-shell chromium && npm run test:e2e)
+  npx playwright install chromium firefox webkit && npm run test:e2e -- --reporter=list,./playwright-coverage.cjs)
 nvm use 26
 node --test Client/tests/*.test.mjs scripts/*.test.mjs
 python3 -B -m unittest discover -s scripts/pi -p 'test_*.py'
