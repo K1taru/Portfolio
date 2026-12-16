@@ -27,13 +27,16 @@
     color var(--duration-state) ease,
     background-color var(--duration-state) ease,
     border-color var(--duration-state) ease,
+    text-decoration-color var(--duration-state) ease,
     opacity var(--duration-state) ease,
-    translate var(--duration-press) var(--ease-out),
-    scale var(--duration-press) var(--ease-out);
+    translate var(--interaction-duration, var(--duration-hover)) var(--ease-hover),
+    scale var(--interaction-duration, var(--duration-hover)) var(--ease-hover);
 }
 
 @utility press-feedback {
   @apply motion-safe:active:not-focus-visible:not-disabled:scale-(--press-scale);
+
+  &:active:not(:focus-visible, :disabled) { --interaction-duration: var(--duration-press); }
 }
 
 @utility panel-feedback {
@@ -359,8 +362,8 @@
 .icon-button:disabled { cursor: not-allowed; opacity: 0.45; }
 :is(.button, .icon-button):active:not(:disabled) { box-shadow: inset 0 0 0 1px currentColor; }
 
-.text-link { color: var(--palette-accent); text-underline-offset: 0.24em; }
-.text-link:focus-visible { text-decoration: underline; }
+.text-link { color: var(--palette-accent); text-decoration: underline transparent; text-underline-offset: 0.24em; }
+.text-link:focus-visible { text-decoration-color: currentColor; }
 
 .picker-select {
   width: 100%;
@@ -420,8 +423,8 @@
 .button-primary:not(:disabled) { @apply fine-hover:border-ink; }
 .icon-button:not(:disabled) { @apply fine-hover:border-accent fine-hover:bg-[color-mix(in_srgb,var(--palette-accent)_12%,var(--palette-surface))]; }
 .picker-select:not(:disabled) { @apply fine-hover:border-accent; }
-.text-link { @apply transition-state press-feedback fine-hover:text-ink fine-hover:underline; }
-.case-prose a { @apply transition-state fine-hover:text-ink; }
+.text-link { @apply transition-state press-feedback fine-hover:text-ink; }
+:is(.case-prose a, .inline-link) { @apply transition-state fine-hover:text-ink; }
 
 .panel-frame.panel-feedback::before,
 :is(.button, .icon-button):not(:disabled)::before {
@@ -445,38 +448,69 @@
   background: linear-gradient(115deg, transparent, #edfffb24, transparent);
 }
 
-:where(.button, .icon-button) { position: relative; }
+:where(.button, .icon-button, .site-nav-links a, .section-menu-link) { position: relative; }
 .panel-frame.panel-feedback:has(:focus-visible)::before { opacity: 0.65; transition: none; }
 
 @media (hover: hover) and (pointer: fine) {
   .panel-frame.panel-feedback:hover::before,
   :is(.button, .icon-button):hover:not(:disabled)::before { opacity: 1; }
   .section-menu-link:hover { border-inline-start-color: var(--palette-accent); }
+  .text-link:hover { text-decoration-color: currentColor; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  :is(.page-intro, .reader-header):not(:focus-within),
-  [data-reveal="entered"]:not(:focus-within, :target, :target *, :has(:target), :has(:modal)) {
+  :is(.page-intro, .reader-header):not(:focus-within, :has(:target)),
+  [data-reveal="entered"]:not([data-reveal-group], :focus-within, :target, :target *, :has(:target), :has(:modal)),
+  [data-reveal="entered"][data-reveal-group]:not(:focus-within, :target, :target *, :has(:target), :has(:modal)) > * {
     @apply animate-entrance;
   }
 
+  [data-reveal-group] > :nth-child(2) { --entrance-delay: 42ms; --enter-distance: 0.625rem; }
+  [data-reveal-group] > :nth-child(n + 3) { --entrance-delay: 68ms; --enter-distance: 0.375rem; }
+
   :is(.button, .icon-button, .text-link, [data-direction-link]) .direction-icon[data-direction] {
-    transition: translate var(--duration-state) var(--ease-out);
+    transition: translate var(--duration-hover) var(--ease-hover);
   }
 
   @media (hover: hover) and (pointer: fine) {
     .panel-frame.panel-feedback::before {
-      translate: -9%;
-      scale: 0.82 1;
+      translate: -14%;
+      scale: 0.72 1;
       transition:
         opacity var(--duration-overlay) ease,
-        translate var(--duration-entrance) var(--ease-out),
-        scale var(--duration-entrance) var(--ease-out);
+        translate var(--duration-entrance) var(--ease-hover),
+        scale var(--duration-entrance) var(--ease-hover);
     }
+    .panel-frame.panel-feedback::after {
+      transform-origin: right bottom;
+      transition: scale var(--duration-entrance) var(--ease-hover);
+    }
+    .panel-frame.panel-feedback:hover::after { scale: 1.28; }
     .panel-frame.panel-feedback:is(:hover, :has(:focus-visible))::before { translate: 0; scale: 1; }
     .panel-frame.panel-feedback:has(:focus-visible)::before { transition: none; }
+
+    :is(.button, .icon-button):not(:disabled)::before {
+      scale: 0.65 1;
+      transition: scale var(--duration-hover) var(--ease-hover), opacity var(--duration-state) ease;
+    }
+    :is(.button, .icon-button):hover:not(:disabled)::before { scale: 1; }
     :is(.button, .icon-button, .picker-select):hover:not(:active, :disabled, :focus-visible) { scale: 1.035; }
-    :is(.site-brand, .site-nav-links a, .section-menu-link):hover:not(:active, :focus-visible) { translate: 0 -2px; }
+
+    :is(.site-nav-links a, .section-menu-link):not([aria-current])::after {
+      content: "";
+      position: absolute;
+      inset: auto var(--space-3) 3px;
+      height: 1px;
+      background: var(--palette-accent);
+      border-radius: 1px;
+      pointer-events: none;
+      opacity: 0;
+      scale: 0.55 1;
+      transform-origin: left center;
+      transition: scale var(--duration-hover) var(--ease-hover), opacity var(--duration-state) ease;
+    }
+    :is(.site-nav-links a, .section-menu-link):hover:not([aria-current])::after { opacity: 1; scale: 1; }
+    .site-brand:hover:not(:active, :focus-visible) { scale: 1.025; }
     :is(.button, .icon-button, .text-link, [data-direction-link]):hover:not(:disabled) .direction-icon[data-direction="right"] { translate: 5px; }
     :is(.button, .icon-button, .text-link):hover:not(:disabled) .direction-icon[data-direction="left"] { translate: -5px; }
     :is(.button, .text-link):hover .direction-icon[data-direction="down"] { translate: 0 5px; }
@@ -512,11 +546,11 @@
   ::view-transition-old(*) { display: none; }
 }
 
-@keyframes page-leave { to { opacity: 0; } }
+@keyframes page-leave { to { opacity: 0; translate: 0 -4px; } }
 @keyframes page-enter { from { opacity: 0; translate: 0 var(--enter-distance); scale: 0.985; } }
 @keyframes project-enter { from { opacity: 0; translate: 0 var(--space-2); } }
 @keyframes content-enter {
-  from { opacity: 0.45; translate: 0 var(--enter-distance); }
+  from { opacity: var(--entrance-opacity, 0.55); translate: 0 var(--enter-distance); }
 }
 
 .case-prose > * + * { margin-block-start: var(--space-4); }

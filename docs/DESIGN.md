@@ -26,9 +26,10 @@ The portfolio uses a dark canvas, a subtle grid, and teal accents. Source Sans 3
 
 | Behavior | Convention |
 | --- | --- |
-| Press and state feedback | Use `transition-state`, `press-feedback`, and `panel-feedback`. Controls compress on press and lift or scale on a fine-pointer hover. Pair `panel-frame` with `panel-feedback` for a teal highlight that spreads across the card in 280ms. Keep focus outlines visible and remove hover movement under reduced motion. |
-| Route transitions | [PageMotion](../Client/src/components/page-motion.tsx) uses a 160ms fade out and a 240ms fade, rise, and scale on entry. The site header remains anchored. |
-| Entrances | Use the 280ms entrance for page intros and opt-in sections. Scrolling reveals each section once. Content is readable from first render, including on direct fragment visits and keyboard focus. |
+| Press and state feedback | Use `transition-state`, `press-feedback`, and `panel-feedback`. Use the 260ms hover curve for reversible motion and 120ms for press. Draw navigation indicators and move card highlights and corners while keeping the hover area steady. Keep focus outlines visible and drop decorative movement under reduced motion. |
+| Route transitions | [PageMotion](../Client/src/components/page-motion.tsx) uses a 160ms fade out and a 280ms fade, rise, and scale on entry. The site header remains anchored. |
+| Entrances | Use the 280ms entrance for page intros and opt-in sections. Use `data-reveal-group` on a reveal container to bring in its immediate children with short overlapping delays. Scrolling reveals each section once. Content is readable from first render, including on direct fragment visits and keyboard focus. |
+| Skills | On fine-pointer hover, lift the chip surface and turn the tool icon together. Keep the list item in place so hover stays steady at the edge. Use the shared skill list on Home and About. |
 | Project selection | Fine-pointer selections can fade out in 120ms and reveal the incoming preview and map details with a 220ms fade and rise. Keyboard and native select changes update immediately. |
 | Circuit accents | The Home portrait orbits and Projects map sweep and connections run for one four-second pass. Reduced motion uses the static artwork. |
 | Overlays | Use a 280ms fade, rise, and scale for pointer-opened certificate dialogs with a fading backdrop. Keyboard activation opens immediately. |

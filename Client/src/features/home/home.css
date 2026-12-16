@@ -24,6 +24,7 @@
   gap: var(--space-3);
   margin-block-start: var(--section-gap);
 }
+.home-hero:focus-within .home-actions { animation: none; }
 
 .home-portrait {
   position: relative;
@@ -184,7 +185,7 @@
 
   @media (hover: hover) and (pointer: fine) {
     .portrait-image, .portrait-reticle, .portrait-orbit {
-      transition: scale var(--duration-entrance) var(--ease-out);
+      transition: scale var(--duration-entrance) var(--ease-hover);
     }
     .home-portrait:hover .portrait-image { scale: 1.085; }
     .home-portrait:hover .portrait-orbit { scale: 1.08; }

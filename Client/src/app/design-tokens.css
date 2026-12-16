@@ -63,10 +63,12 @@
     --duration-press: 120ms;
     --duration-state: 160ms;
     --duration-overlay: 220ms;
-    --duration-page: 240ms;
+    --duration-hover: 260ms;
+    --duration-page: 280ms;
     --duration-entrance: 280ms;
     --duration-ambient: 4s;
     --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-hover: cubic-bezier(0.2, 0.75, 0.3, 1);
     --press-scale: 0.97;
     --enter-distance: 0.875rem;
   }

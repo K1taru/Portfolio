@@ -24,9 +24,10 @@
 }
 
 .constellation-field svg { width: 100%; height: auto; display: block; }
-.map-reticle { fill: none; stroke: #44a8ba42; stroke-dasharray: 3 8; }
-.map-connection { stroke: #53b1b981; stroke-dasharray: 5 8; }
-.map-connection[data-muted="true"] { opacity: 0.18; }
+.map-reticle { fill: none; stroke: #44a8ba6b; stroke-dasharray: 3 8; opacity: 0.62; }
+.map-connection { stroke: #53b1b9; stroke-dasharray: 5 8; opacity: 0.5; }
+.map-connection[data-muted="true"] { opacity: 0.1; }
+.map-connection[data-linked="true"]:not([data-muted="true"]) { stroke: var(--palette-accent); opacity: 0.88; }
 .map-sweep { fill: none; stroke: var(--palette-accent); stroke-dasharray: 0.09 0.91; opacity: 0; }
 
 .map-node {
@@ -115,18 +116,27 @@
   .map-connection { animation: constellation-flow var(--duration-ambient) linear; }
   .map-node-point::before { animation: constellation-orbit var(--duration-ambient) var(--ease-out); }
   .map-node-point, .map-node-title {
-    transition: scale var(--duration-state) var(--ease-out), translate var(--duration-state) var(--ease-out);
+    transition: scale var(--duration-hover) var(--ease-hover), translate var(--duration-hover) var(--ease-hover);
   }
   .map-node-point::after {
     scale: 0.84;
-    transition: opacity var(--duration-state) ease, scale var(--duration-overlay) var(--ease-out);
+    transition: opacity var(--duration-state) ease, scale var(--duration-hover) var(--ease-hover);
   }
   .map-node[aria-pressed="true"] .map-node-point::after { scale: 1.12; }
   .map-node:focus-visible :is(.map-node-point, .map-node-title),
   .map-node:focus-visible .map-node-point::after { transition: none; }
   .map-node:active:not(:disabled, :focus-visible) .map-node-point { scale: var(--press-scale); }
+  .constellation-stage:not(:has(:focus-visible)) .map-connection {
+    transition: stroke var(--duration-state) ease, opacity var(--duration-hover) var(--ease-hover);
+  }
 
   @media (hover: hover) and (pointer: fine) {
+    .map-reticle {
+      transform-box: fill-box;
+      transform-origin: center;
+      transition: scale var(--duration-entrance) var(--ease-hover), opacity var(--duration-state) ease;
+    }
+    .constellation-field:has(.map-node:hover:not(:disabled)) .map-reticle { scale: 1.07; opacity: 1; }
     .map-node:hover:not(:disabled, [aria-pressed="true"], :active, :focus-visible) .map-node-point { scale: 1.27; }
     .map-node:hover:not(:disabled, :active, :focus-visible) .map-node-title { translate: 0 3px; }
     .map-node:hover:not(:disabled) .map-node-point::after { scale: 1.12; }
@@ -137,8 +147,6 @@
   .map-node:hover:not(:disabled) { z-index: 1; }
   .map-node:hover:not(:disabled, [aria-pressed="true"]) .map-node-point::after { opacity: 0.45; }
 }
-
-.map-connection { transition: opacity var(--duration-state) ease; }
 
 @keyframes constellation-scan {
   0% { stroke-dashoffset: 0.12; }

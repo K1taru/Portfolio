@@ -31,8 +31,11 @@
   color: var(--palette-accent);
   font-size: var(--type-small);
   font-weight: 650;
+  text-decoration: underline transparent;
+  text-underline-offset: 0.24em;
+  transition: text-decoration-color var(--duration-state) ease;
 }
-.contact-channel:focus-visible .contact-channel-action { text-decoration: underline; text-underline-offset: 0.24em; }
+.contact-channel:focus-visible .contact-channel-action { text-decoration-color: currentColor; }
 
 .contact-brief {
   display: grid;
@@ -51,5 +54,5 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .contact-channel:hover .contact-channel-action { text-decoration: underline; text-underline-offset: 0.24em; }
+  .contact-channel:hover .contact-channel-action { text-decoration-color: currentColor; }
 }

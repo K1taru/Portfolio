@@ -1,0 +1,13 @@
+.milestone time { transition: color var(--duration-state) ease; }
+
+@media (hover: hover) and (pointer: fine) {
+  .milestone:hover time { color: var(--palette-accent); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .milestone time {
+      transition: color var(--duration-state) ease, translate var(--duration-hover) var(--ease-hover);
+    }
+    .milestone:hover time { translate: 4px; }
+    .profile-image:hover { scale: 1.035; }
+  }
+}

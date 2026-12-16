@@ -26,9 +26,10 @@ export function PageMotion({ children }: { children: ReactNode }) {
     }
 
     function finishReveal({ target, animationName }: AnimationEvent) {
-      if (animationName === 'content-enter' && target instanceof HTMLElement && target.dataset.reveal === 'entered') {
-        target.dataset.reveal = 'done'
-      }
+      if (animationName !== 'content-enter' || !(target instanceof HTMLElement)) return
+      const group = target.parentElement
+      const section = group?.hasAttribute('data-reveal-group') && group.lastElementChild === target ? group : target
+      if (section.getAttribute('data-reveal') === 'entered') section.setAttribute('data-reveal', 'done')
     }
 
     page.addEventListener('animationend', finishReveal)

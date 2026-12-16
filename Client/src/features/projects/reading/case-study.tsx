@@ -56,7 +56,7 @@ export function CaseStudy({ project }: { project: Project }) {
           {hasEvidence && (
             <dl className="evidence-grid">
               {project.metrics.map(({ label, value, qualifier }) => (
-                <div className="panel-frame panel-pad" key={label}>
+                <div className="panel-frame panel-pad panel-feedback" key={label}>
                   <dt>{label}</dt>
                   <dd className="evidence-value is-metric">{value}</dd>
                   {qualifier && <dd className="evidence-qualifier">{qualifier}</dd>}

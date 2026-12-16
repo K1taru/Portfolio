@@ -67,6 +67,7 @@ export function ProjectConstellation({ projects, visible, target, toolbar }: Pro
             </g>
             {Array.from(connections, ([key, { from, to }]) => (
               <line key={key} className="map-connection" data-muted={!available.has(from.project.slug) || !available.has(to.project.slug)}
+                data-linked={from.project.slug === selected?.slug || to.project.slug === selected?.slug}
                 x1={from.x} y1={from.y} x2={to.x} y2={to.y} />
             ))}
             <path className="map-sweep" d="M44 496L836 44" pathLength="1" />

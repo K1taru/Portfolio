@@ -34,7 +34,7 @@ export function ContactPage() {
           </div>
         </header>
 
-        <div className="contact-layout" data-reveal="">
+        <div className="contact-layout" data-reveal="" data-reveal-group="">
           <section className="panel-frame panel-pad panel-feedback contact-email" aria-labelledby="contact-email-title">
             <div>
               <p className="panel-label">Start a conversation</p>
@@ -59,7 +59,7 @@ export function ContactPage() {
 
           <div className="contact-channels">
             {channels.map(({ label, href, action, description }) => (
-              <a key={label} href={href} className="panel-frame panel-pad panel-feedback press-feedback contact-channel motion-safe:fine-hover:-translate-y-0.5" data-direction-link="">
+              <a key={label} href={href} className="panel-frame panel-pad panel-feedback press-feedback contact-channel" data-direction-link="">
                 <p className="panel-label">{label}</p>
                 <h2 className="card-title mt-3">{action}</h2>
                 <p className="mt-3 text-muted">{description}</p>

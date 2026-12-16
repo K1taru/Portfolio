@@ -141,12 +141,14 @@
   @media (hover: hover) and (pointer: fine) {
     .core-stage::before {
       scale: 0.93;
-      transition: scale var(--duration-entrance) var(--ease-out), opacity var(--duration-overlay) ease;
+      transition: scale var(--duration-entrance) var(--ease-hover), opacity var(--duration-overlay) ease;
     }
     .core-stage:hover::before { scale: 1.16; }
-    .preview-media img { transition: scale var(--duration-overlay) var(--ease-out); }
-    .project-visual:hover img { scale: 1.065; }
-    .project-picker button > :is(span, time) { transition: translate var(--duration-state) var(--ease-out); }
+    .preview-media img {
+      transition: scale var(--duration-entrance) var(--ease-hover), translate var(--duration-entrance) var(--ease-hover);
+    }
+    .project-visual:hover img { scale: 1.065; translate: 0 -2px; }
+    .project-picker button > :is(span, time) { transition: translate var(--duration-hover) var(--ease-hover); }
     .project-picker button:focus-visible > :is(span, time) { transition: none; }
     .project-picker button:hover:not(:active, :focus-visible) {
       & > span { translate: 6px; }

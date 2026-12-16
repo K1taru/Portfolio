@@ -33,8 +33,8 @@ export function HomePage() {
             <span>{nameParts.join(' ')}</span>{' '}
             <span className="home-name-accent">{lastName}.</span>
           </h1>
-          <p className="page-lede">{person.positioning}</p>
-          <div className="home-actions">
+          <p className="page-lede motion-safe:animate-entrance [--entrance-delay:42ms] [--enter-distance:0.625rem]">{person.positioning}</p>
+          <div className="home-actions motion-safe:animate-entrance [--entrance-delay:68ms] [--enter-distance:0.375rem]">
             <Link href="#projects" className="button button-primary">
               View my work <DirectionIcon direction="down" />
             </Link>
@@ -42,7 +42,7 @@ export function HomePage() {
           </div>
         </div>
 
-        <figure className="home-portrait motion-safe:animate-entrance [--entrance-delay:55ms]">
+        <figure className="home-portrait motion-safe:animate-entrance [--entrance-delay:42ms] [--enter-distance:0.625rem]">
           <div className="portrait-grid monitor-grid" aria-hidden="true" />
           <div className="portrait-reticle" aria-hidden="true" />
           <div className="portrait-orbit" aria-hidden="true" />
@@ -81,7 +81,7 @@ export function HomePage() {
           </div>
         </section>
 
-        <section id="skills" className="home-section" aria-labelledby="home-skills-title" data-reveal="">
+        <section id="skills" className="home-section" aria-labelledby="home-skills-title" data-reveal="" data-reveal-group="">
           <header className="home-skills-heading">
             <div>
               <p className="panel-label">What I work with</p>
@@ -101,7 +101,7 @@ export function HomePage() {
           <Link className="text-link" href="/about/#tools">See all skills and tools <DirectionIcon /></Link>
         </section>
 
-        <section id="projects" className="home-section" aria-labelledby="home-projects-title" data-reveal="">
+        <section id="projects" className="home-section" aria-labelledby="home-projects-title" data-reveal="" data-reveal-group="">
           <header className="home-work-intro">
             <p className="panel-label">Selected work</p>
             <h2 className="section-title" id="home-projects-title"><Link href={projectsPath} id="project-map">Projects</Link></h2>

@@ -3,6 +3,7 @@ import {
   siNodedotjs, siOnnx, siPostgresql, siPython, siPytorch, siRaspberrypi,
   siReact, siTypescript, siYolo, type SimpleIcon,
 } from 'simple-icons'
+import './skill-list.css'
 
 const logos: Record<string, SimpleIcon> = {
   TypeScript: siTypescript, React: siReact, Django: siDjango, Flask: siFlask,
@@ -15,9 +16,11 @@ export function SkillList({ skills, label }: { skills: string[], label: string }
   return (
     <ul aria-label={`Tools for ${label.toLowerCase()}`} className="mt-4 flex flex-wrap gap-2">
       {skills.map((skill) => (
-        <li key={skill} className="inline-flex items-center gap-2 rounded-[var(--radius-control)] border border-divider bg-surface px-3 py-1 text-base text-ink transition-state fine-hover:border-panel-highlight fine-hover:bg-accent-wash motion-safe:fine-hover:-translate-y-0.5">
-          {logos[skill] && <svg aria-hidden="true" viewBox="0 0 24 24" className="size-4 shrink-0 fill-current text-accent"><path d={logos[skill].path} /></svg>}
-          {skill}
+        <li key={skill} className="skill-chip">
+          <span className="skill-chip-face transition-state">
+            {logos[skill] && <svg aria-hidden="true" viewBox="0 0 24 24" className="size-4 shrink-0 fill-current text-accent"><path d={logos[skill].path} /></svg>}
+            {skill}
+          </span>
         </li>
       ))}
     </ul>

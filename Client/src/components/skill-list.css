@@ -1,0 +1,40 @@
+.skill-chip-face {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid var(--palette-divider);
+  border-radius: var(--radius-control);
+  background-color: var(--palette-surface);
+  font-size: var(--type-small);
+  line-height: 1.5;
+}
+
+.skill-chip-face::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(115deg, var(--accent-wash), transparent 72%);
+  box-shadow: inset 0 1px var(--panel-highlight), 0 4px 10px #06111680;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--duration-state) ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .skill-chip:hover .skill-chip-face {
+    border-color: var(--panel-highlight);
+    background-color: var(--accent-wash);
+  }
+  .skill-chip:hover .skill-chip-face::before { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  .skill-chip-face svg {
+    transition: rotate var(--duration-hover) var(--ease-hover), scale var(--duration-hover) var(--ease-hover);
+  }
+  .skill-chip:hover .skill-chip-face { translate: 0 -4px; }
+  .skill-chip:hover .skill-chip-face svg { rotate: -12deg; scale: 1.18; }
+}

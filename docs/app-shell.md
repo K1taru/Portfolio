@@ -11,7 +11,7 @@ The app shell provides landmarks, primary navigation, typography, and page trans
 
 ## Route motion and fallbacks
 
-[PageMotion](../Client/src/components/page-motion.tsx) wraps feature content in a React view transition. The Projects route keys this wrapper on its path segments so navigation between project pages gets a distinct boundary. The wrapper also observes sections marked `data-reveal` below the initial viewport and plays one entrance as each comes into view. The markup is visible immediately with or without JavaScript. Fragment targets, keyboard focus, and reduced motion bypass the reveal.
+[PageMotion](../Client/src/components/page-motion.tsx) wraps feature content in a React view transition. The Projects route keys this wrapper on its path segments so navigation between project pages gets a distinct boundary. The wrapper also observes sections marked `data-reveal` below the initial viewport and plays one entrance as each comes into view. Sections that also use `data-reveal-group` animate their immediate children in overlapping beats. The markup is visible immediately with or without JavaScript. Fragment targets, keyboard focus, and reduced motion bypass the reveal.
 
 [Client instrumentation](../Client/src/instrumentation-client.ts) normalizes two known skipped-transition errors for React. Preserve reporting for other failures. [The not-found page](../Client/src/app/not-found.tsx) provides recovery links for unknown URLs. Projects has a separate [retirement view](modules/projects.md#routes-and-retirement) for intentionally retired URLs.
 
