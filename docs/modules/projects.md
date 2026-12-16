@@ -57,7 +57,7 @@ Projects lets visitors discover work by domain, preview projects on Home, and re
 
 ## Verification
 
-Run the [project content tests and static build](../testing.md). On the export, check a domain filter, direct project fragment, case study, note, and unknown URL. When changing retirement data, confirm old URLs render a notice and stay out of discovery lists. For explorer work, check keyboard selection, the narrow-screen picker, reduced motion, and WebGL fallback.
+Run the [project content tests and static build](../testing.md). On the export, check a domain filter, direct project fragment, case study, note, and unknown URL. When changing retirement data, confirm old URLs render a notice and stay out of discovery lists. For explorer work, check stage alignment at narrow and wide widths, keyboard selection, the narrow-screen picker, reduced motion, and WebGL fallback.
 
 ## Related documentation
 

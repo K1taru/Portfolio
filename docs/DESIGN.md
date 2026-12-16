@@ -26,13 +26,13 @@ The portfolio uses a dark canvas, a subtle grid, and teal accents. Source Sans 3
 
 | Behavior | Convention |
 | --- | --- |
-| Press and state feedback | Use `transition-state`, `press-feedback`, and `panel-feedback` for controls and cards. Allow 120ms for a subtle press scale and 160ms for color, border, or opacity. Use `fine-hover:` for precise pointers and keep keyboard focus visible. |
-| Route transitions | [PageMotion](../Client/src/components/page-motion.tsx) uses a 160ms fade out and a 240ms fade and rise on entry. The site header remains anchored. |
+| Press and state feedback | Use `transition-state`, `press-feedback`, and `panel-feedback`. Controls compress on press and lift or scale on a fine-pointer hover. Pair `panel-frame` with `panel-feedback` for a teal highlight that spreads across the card in 280ms. Keep focus outlines visible and remove hover movement under reduced motion. |
+| Route transitions | [PageMotion](../Client/src/components/page-motion.tsx) uses a 160ms fade out and a 240ms fade, rise, and scale on entry. The site header remains anchored. |
 | Entrances | Use the 280ms entrance for page intros and opt-in sections. Scrolling reveals each section once. Content is readable from first render, including on direct fragment visits and keyboard focus. |
-| Project selection | Pointer selections can crossfade the preview and map details in 160ms. Keyboard and native select changes update immediately. |
+| Project selection | Fine-pointer selections can fade out in 120ms and reveal the incoming preview and map details with a 220ms fade and rise. Keyboard and native select changes update immediately. |
 | Circuit accents | The Home portrait orbits and Projects map sweep and connections run for one four-second pass. Reduced motion uses the static artwork. |
-| Overlays | Use a 220ms ease-out entrance for the certificate dialog. |
+| Overlays | Use a 280ms fade, rise, and scale for pointer-opened certificate dialogs with a fading backdrop. Keyboard activation opens immediately. |
 | Carousels and galleries | Pointer-initiated scrolling can be smooth. Keyboard input and reduced-motion preferences use immediate scrolling. |
-| 3D preview | Load the scene lazily and require activation on coarse pointers or narrow viewports. Ambient movement runs only when the scene is visible, the tab is active, and reduced motion is disabled. A static poster covers WebGL failure and the no-script view. |
+| 3D preview | Keep the art centered within the stage and size the renderer to the canvas content box. Load the scene lazily and require activation on coarse pointers or narrow viewports. The centered glow and sculpture respond to fine-pointer hover. Ambient movement runs only when the scene is visible, the tab is active, and reduced motion is disabled. A static poster covers activation, loading, WebGL failure, and the no-script view. |
 
 Use motion to confirm an action or help visitors track a change. Keep repeated selection immediate, use opacity and transform for transitions, and honor reduced motion. See [App shell](app-shell.md) for implementation ownership and [Testing](testing.md) for verification.

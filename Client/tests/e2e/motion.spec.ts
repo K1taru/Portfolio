@@ -13,6 +13,15 @@ test.describe('portfolio motion', () => {
     await skills.scrollIntoViewIfNeeded()
     await expect(skills).toHaveAttribute('data-reveal', 'done')
     await expect(skills).toHaveCSS('opacity', '1')
+    const skill = skills.getByText('TypeScript', { exact: true })
+    await skill.hover()
+    await expect(skill).toHaveCSS('translate', '0px -2px')
+
+    const project = page.getByRole('button', { name: /Traffic Sign Classifier/ })
+    await project.hover()
+    await expect(project.getByText('Traffic Sign Classifier')).toHaveCSS('translate', '6px')
+    await project.press('Enter')
+    await expect(project).toHaveAttribute('aria-pressed', 'true')
 
     await page.goto('/contact/')
     const channel = page.getByRole('link', { name: /Explore my GitHub/ })
@@ -34,9 +43,31 @@ test.describe('portfolio motion', () => {
     await expect(page.locator('#home-title')).toHaveCSS('animation-name', 'none')
     await expect(page.locator('.portrait-orbit').first()).toHaveCSS('animation-name', 'none')
     await expect(page.locator('#skills')).toHaveCSS('opacity', '1')
+    const project = page.getByRole('button', { name: /Traffic Sign Classifier/ })
+    await project.hover()
+    await expect(project.getByText('Traffic Sign Classifier')).toHaveCSS('translate', 'none')
 
     await page.goto('/projects/')
     await expect(page.locator('.map-sweep')).toHaveCSS('animation-name', 'none')
     await expect(page.locator('.map-node[aria-pressed="true"]')).toBeVisible()
+  })
+
+  test('keeps the 3D stage aligned with its panel as the layout resizes', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.goto('/#projects')
+    await page.getByRole('button', { name: /Traffic Sign Classifier/ }).click()
+    const viewer = page.locator('.core-viewer')
+    await expect(viewer).toBeVisible()
+
+    for (const width of [1440, 1100, 820, 390]) {
+      await page.setViewportSize({ width, height: 900 })
+      const gaps = await viewer.evaluate((panel) => {
+        const stage = panel.querySelector('.core-stage')!.getBoundingClientRect()
+        const bounds = panel.getBoundingClientRect()
+        const canvas = panel.querySelector('canvas')!.getBoundingClientRect()
+        return [stage.left - bounds.left, bounds.right - stage.right, stage.left - canvas.left, stage.right - canvas.right]
+      })
+      expect(gaps).toEqual([1, 1, 0, 0])
+    }
   })
 })

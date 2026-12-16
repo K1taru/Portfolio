@@ -90,7 +90,7 @@ export function ProjectConstellation({ projects, visible, target, toolbar }: Pro
           ))}
         </div>
         {selected && (
-          <div className="map-inspector">
+          <div className="map-inspector panel-frame panel-feedback">
             <label className="map-mobile-picker">
               Choose a project
               <select className="picker-select" value={selected.slug} onChange={(event) => setInspected(event.target.value)}>

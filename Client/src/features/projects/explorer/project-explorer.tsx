@@ -36,7 +36,7 @@ export function ProjectExplorer({ projects }: { projects: Preview[] }) {
         </select>
       </label>
       <ViewTransition default="none" update="project-selection">
-        <article className="project-detail panel-frame panel-pad" aria-labelledby="preview-title">
+        <article className="project-detail panel-frame panel-pad panel-feedback" aria-labelledby="preview-title">
           <header>
             <h3 className="feature-title" id="preview-title">{selected.title}</h3>
             <dl className="project-facts">

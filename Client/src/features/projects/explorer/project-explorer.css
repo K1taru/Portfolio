@@ -48,15 +48,17 @@
 
 .project-visual, .core-viewer {
   display: grid;
-  grid-template-rows: minmax(max-content, 1fr) auto;
+  grid-template: minmax(max-content, 1fr) auto / minmax(0, 1fr);
   overflow: hidden;
 }
 .preview-media, .core-stage {
   position: relative;
+  align-self: stretch;
+  min-width: 0;
   min-height: 0;
   width: 100%;
   aspect-ratio: var(--ratio-media);
-  background: radial-gradient(ellipse at 50% 45%, #284a4b80, transparent 78%);
+  background: radial-gradient(ellipse at center, #284a4b80, transparent 78%);
 }
 .preview-media img { padding: var(--panel-padding); object-fit: contain; }
 .project-visual figcaption, .core-caption {
@@ -71,8 +73,20 @@
 
 .core-stage { isolation: isolate; }
 .core-stage canvas, .core-poster { position: absolute; width: 100%; height: 100%; inset: 0; }
-.core-stage canvas { visibility: hidden; pointer-events: none; }
-.core-stage[data-ready="true"] canvas { visibility: visible; pointer-events: auto; cursor: grab; touch-action: none; }
+.core-poster { pointer-events: none; }
+.core-stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle closest-side, transparent 72%, var(--panel-edge) 73%, transparent 74%),
+    radial-gradient(ellipse, var(--accent-wash), transparent 72%);
+  opacity: 0.4;
+  pointer-events: none;
+}
+.core-stage canvas { visibility: hidden; opacity: 0; pointer-events: none; }
+.core-stage[data-ready="true"] canvas { visibility: visible; opacity: 1; pointer-events: auto; cursor: grab; touch-action: none; }
+.core-stage[data-ready="true"] .core-poster { opacity: 0; }
 .core-loading {
   position: absolute;
   inset: 0;
@@ -91,8 +105,10 @@
 }
 .core-stage canvas:active { cursor: grabbing; }
 .core-stage canvas:focus-visible { outline-offset: calc(-1 * var(--space-1)); }
+.core-caption:is(:empty, :has(> .core-activate:only-child)) { display: none; }
 .core-activate { display: none; }
 @media (pointer: coarse), (width < 64rem) {
+  .core-caption:has(> .core-activate:only-child) { display: block; }
   .core-activate { display: inline-flex; }
 }
 
@@ -109,19 +125,33 @@
 
 @media (scripting: none) {
   .project-picker { display: block; }
-  .mobile-project-picker, .core-activate { display: none; }
+  .mobile-project-picker, .core-caption:has(> .core-activate:only-child) { display: none; }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .project-picker button:hover { color: var(--palette-accent); }
+  .core-stage:hover::before { opacity: 0.9; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .core-spinner { animation: core-loading-spin 800ms linear infinite; }
-  .core-stage[data-ready="true"] canvas { animation: page-arrive var(--duration-overlay) var(--ease-out) both; }
+  .core-stage :is(canvas, .core-poster) { transition: opacity var(--duration-overlay) var(--ease-out); }
+  .core-stage canvas:focus-visible { transition: none; }
 
   @media (hover: hover) and (pointer: fine) {
-    .preview-media img, .project-picker button > span {
-      transition: scale var(--duration-overlay) var(--ease-out), translate var(--duration-state) var(--ease-out);
+    .core-stage::before {
+      scale: 0.93;
+      transition: scale var(--duration-entrance) var(--ease-out), opacity var(--duration-overlay) ease;
     }
-    .project-visual:hover img { scale: 1.035; }
-    .project-picker button:hover:not([aria-pressed="true"]) > span { translate: 3px; }
+    .core-stage:hover::before { scale: 1.16; }
+    .preview-media img { transition: scale var(--duration-overlay) var(--ease-out); }
+    .project-visual:hover img { scale: 1.065; }
+    .project-picker button > :is(span, time) { transition: translate var(--duration-state) var(--ease-out); }
+    .project-picker button:focus-visible > :is(span, time) { transition: none; }
+    .project-picker button:hover:not(:active, :focus-visible) {
+      & > span { translate: 6px; }
+      & > time { translate: -3px; }
+    }
   }
 }
 

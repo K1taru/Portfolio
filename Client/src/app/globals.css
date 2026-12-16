@@ -411,16 +411,48 @@
   background-size: var(--space-6) var(--space-6);
 }
 
-.site-brand { @apply transition-state fine-hover:text-accent; }
-.site-nav-links a { @apply transition-state fine-hover:bg-accent-wash fine-hover:text-ink; }
-.section-menu-link { @apply transition-state; }
+.site-brand { @apply transition-state press-feedback fine-hover:text-accent; }
+.site-nav-links a { @apply transition-state press-feedback fine-hover:bg-accent-wash fine-hover:text-ink; }
+.section-menu-link { @apply transition-state press-feedback; }
 .section-menu-link:not([aria-current]) { @apply fine-hover:bg-surface fine-hover:text-ink; }
-:is(.button, .icon-button) { @apply transition-state press-feedback; }
+:is(.button, .icon-button, .picker-select) { @apply transition-state press-feedback; }
 .button:not(:disabled, [aria-pressed="true"]) { @apply fine-hover:border-accent fine-hover:bg-accent-wash; }
 .button-primary:not(:disabled) { @apply fine-hover:border-ink; }
 .icon-button:not(:disabled) { @apply fine-hover:border-accent fine-hover:bg-[color-mix(in_srgb,var(--palette-accent)_12%,var(--palette-surface))]; }
-.text-link { @apply transition-state fine-hover:text-ink fine-hover:underline; }
+.picker-select:not(:disabled) { @apply fine-hover:border-accent; }
+.text-link { @apply transition-state press-feedback fine-hover:text-ink fine-hover:underline; }
 .case-prose a { @apply transition-state fine-hover:text-ink; }
+
+.panel-frame.panel-feedback::before,
+:is(.button, .icon-button):not(:disabled)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--duration-state) ease;
+}
+
+.panel-frame.panel-feedback::before {
+  background:
+    linear-gradient(112deg, transparent 18%, var(--accent-wash) 46%, transparent 74%),
+    radial-gradient(ellipse at top left, var(--accent-wash), transparent 68%);
+  box-shadow: inset 0 1px var(--panel-highlight);
+}
+
+:is(.button, .icon-button):not(:disabled)::before {
+  background: linear-gradient(115deg, transparent, #edfffb24, transparent);
+}
+
+:where(.button, .icon-button) { position: relative; }
+.panel-frame.panel-feedback:has(:focus-visible)::before { opacity: 0.65; transition: none; }
+
+@media (hover: hover) and (pointer: fine) {
+  .panel-frame.panel-feedback:hover::before,
+  :is(.button, .icon-button):hover:not(:disabled)::before { opacity: 1; }
+  .section-menu-link:hover { border-inline-start-color: var(--palette-accent); }
+}
 
 @media (prefers-reduced-motion: no-preference) {
   :is(.page-intro, .reader-header):not(:focus-within),
@@ -428,15 +460,27 @@
     @apply animate-entrance;
   }
 
-  :is(.button, .text-link, [data-direction-link]) .direction-icon[data-direction] {
+  :is(.button, .icon-button, .text-link, [data-direction-link]) .direction-icon[data-direction] {
     transition: translate var(--duration-state) var(--ease-out);
   }
 
   @media (hover: hover) and (pointer: fine) {
-    :is(.button, .text-link, [data-direction-link]):hover .direction-icon[data-direction="right"] { translate: 3px; }
-    :is(.button, .text-link):hover .direction-icon[data-direction="left"] { translate: -3px; }
-    :is(.button, .text-link):hover .direction-icon[data-direction="down"] { translate: 0 3px; }
-    :is(.button, .text-link, [data-direction-link]):hover .direction-icon[data-direction="external"] { translate: 2px -2px; }
+    .panel-frame.panel-feedback::before {
+      translate: -9%;
+      scale: 0.82 1;
+      transition:
+        opacity var(--duration-overlay) ease,
+        translate var(--duration-entrance) var(--ease-out),
+        scale var(--duration-entrance) var(--ease-out);
+    }
+    .panel-frame.panel-feedback:is(:hover, :has(:focus-visible))::before { translate: 0; scale: 1; }
+    .panel-frame.panel-feedback:has(:focus-visible)::before { transition: none; }
+    :is(.button, .icon-button, .picker-select):hover:not(:active, :disabled, :focus-visible) { scale: 1.035; }
+    :is(.site-brand, .site-nav-links a, .section-menu-link):hover:not(:active, :focus-visible) { translate: 0 -2px; }
+    :is(.button, .icon-button, .text-link, [data-direction-link]):hover:not(:disabled) .direction-icon[data-direction="right"] { translate: 5px; }
+    :is(.button, .icon-button, .text-link):hover:not(:disabled) .direction-icon[data-direction="left"] { translate: -5px; }
+    :is(.button, .text-link):hover .direction-icon[data-direction="down"] { translate: 0 5px; }
+    :is(.button, .text-link, [data-direction-link]):hover .direction-icon[data-direction="external"] { translate: 3px -3px; }
   }
 }
 
@@ -450,10 +494,13 @@
 @media (prefers-reduced-motion: no-preference) {
   ::view-transition-group(.portfolio-page),
   ::view-transition-group(.project-selection) { animation: none; }
-  ::view-transition-old(.portfolio-page),
-  ::view-transition-old(.project-selection) { animation: page-leave var(--duration-state) var(--ease-out) both; }
-  ::view-transition-new(.portfolio-page) { animation: page-enter var(--duration-page) var(--ease-out) both; }
-  ::view-transition-new(.project-selection) { animation: page-arrive var(--duration-state) var(--ease-out) both; }
+  ::view-transition-old(.portfolio-page) { animation: page-leave var(--duration-state) var(--ease-out) both; }
+  ::view-transition-old(.project-selection) { animation: page-leave var(--duration-press) var(--ease-out) both; }
+  ::view-transition-new(.portfolio-page) {
+    transform-origin: center top;
+    animation: page-enter var(--duration-page) var(--ease-out) both;
+  }
+  ::view-transition-new(.project-selection) { animation: project-enter var(--duration-overlay) var(--ease-out) both; }
 
   .site-wordmark > span { transition: opacity var(--duration-state) var(--ease-out); }
 }
@@ -466,10 +513,10 @@
 }
 
 @keyframes page-leave { to { opacity: 0; } }
-@keyframes page-arrive { from { opacity: 0; } }
-@keyframes page-enter { from { opacity: 0; translate: 0 var(--enter-distance); } }
+@keyframes page-enter { from { opacity: 0; translate: 0 var(--enter-distance); scale: 0.985; } }
+@keyframes project-enter { from { opacity: 0; translate: 0 var(--space-2); } }
 @keyframes content-enter {
-  from { opacity: 0.55; translate: 0 var(--enter-distance); }
+  from { opacity: 0.45; translate: 0 var(--enter-distance); }
 }
 
 .case-prose > * + * { margin-block-start: var(--space-4); }

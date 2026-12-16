@@ -143,11 +143,19 @@ export function mountCore(canvas: HTMLCanvasElement, model: string | undefined, 
     }
   }
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)')
   let inView = false
   let dragging = false
+  let hovered = false
+  let emphasis = 0
   let frame = 0
   let lastFrame = 0
   let elapsed = 0
+  function updateEmphasis() {
+    pivot.scale.setScalar(1 + 0.07 * emphasis)
+    rings.material.opacity = 0.58 + 0.09 * Math.sin(elapsed * 2.2) + 0.18 * emphasis
+    if (halo) halo.scale.setScalar(1.15 + 0.16 * Math.sin(elapsed * 2.2) + 0.26 * emphasis)
+  }
   function animate(now: number) {
     frame = 0
     if (!shouldAnimate()) {
@@ -158,15 +166,14 @@ export function mountCore(canvas: HTMLCanvasElement, model: string | undefined, 
     const delta = lastFrame ? Math.min((now - lastFrame) / 1000, 0.05) : 0
     lastFrame = now
     if (dragging) return
-    elapsed += delta
+    emphasis = THREE.MathUtils.damp(emphasis, hovered && finePointer.matches ? 1 : 0, 12, delta)
+    elapsed += delta * (1 + 0.45 * emphasis)
     if (rotatingModel) rotatingModel.rotation.y = elapsed * 0.32
     core.rotation.y = elapsed * 0.36
     core.rotation.x = 0.15 * Math.sin(elapsed * 0.55)
-    core.position.y = 0.06 * Math.sin(elapsed * 1.25)
     rings.rotation.z = -elapsed * 0.53
-    rings.material.opacity = 0.58 + 0.09 * Math.sin(elapsed * 2.2)
     nucleus.rotation.set(elapsed * 0.85, -elapsed * 0.7, 0)
-    if (halo) halo.scale.setScalar(1.15 + 0.16 * Math.sin(elapsed * 2.2))
+    updateEmphasis()
     render()
   }
 
@@ -184,6 +191,16 @@ export function mountCore(canvas: HTMLCanvasElement, model: string | undefined, 
     }
   }
 
+  function updateMotionPreference() {
+    if (reducedMotion.matches) {
+      emphasis = 0
+      updateEmphasis()
+      render()
+    }
+    syncAnimation()
+  }
+  const enter = (event: PointerEvent) => { hovered = event.pointerType === 'mouse' || event.pointerType === 'pen' }
+  const leave = () => { hovered = false }
   const startDrag = () => { dragging = true }
   const endDrag = () => { dragging = false }
   const visibility = new IntersectionObserver(([entry]) => {
@@ -191,12 +208,13 @@ export function mountCore(canvas: HTMLCanvasElement, model: string | undefined, 
     syncAnimation()
   })
   visibility.observe(canvas)
-  reducedMotion.addEventListener('change', syncAnimation)
+  reducedMotion.addEventListener('change', updateMotionPreference)
   document.addEventListener('visibilitychange', syncAnimation)
+  canvas.addEventListener('pointerenter', enter)
+  canvas.addEventListener('pointerleave', leave)
   controls.addEventListener('start', startDrag)
   controls.addEventListener('end', endDrag)
-  function resize() {
-    const { width, height } = canvas.getBoundingClientRect()
+  function resize(width: number, height: number) {
     if (!width || !height) return
     camera.aspect = width / height
     camera.zoom = Math.min(1, camera.aspect)
@@ -205,10 +223,10 @@ export function mountCore(canvas: HTMLCanvasElement, model: string | undefined, 
     sizeReady = true
     render()
   }
-  const observer = new ResizeObserver(resize)
+  const observer = new ResizeObserver(([{ contentRect: { width, height } }]) => resize(width, height))
   observer.observe(canvas)
   controls.addEventListener('change', render)
-  resize()
+  resize(canvas.clientWidth, canvas.clientHeight)
 
   if (model) {
     void import('three/addons/loaders/GLTFLoader.js').then(async ({ GLTFLoader }) => {
@@ -253,8 +271,10 @@ export function mountCore(canvas: HTMLCanvasElement, model: string | undefined, 
       disposed = true
       cancelAnimationFrame(frame)
       visibility.disconnect()
-      reducedMotion.removeEventListener('change', syncAnimation)
+      reducedMotion.removeEventListener('change', updateMotionPreference)
       document.removeEventListener('visibilitychange', syncAnimation)
+      canvas.removeEventListener('pointerenter', enter)
+      canvas.removeEventListener('pointerleave', leave)
       observer.disconnect()
       controls.removeEventListener('change', render)
       controls.dispose()

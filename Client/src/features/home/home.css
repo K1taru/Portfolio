@@ -162,6 +162,7 @@
 .skill-previews { display: grid; gap: var(--space-4); }
 .skill-preview-card { display: flex; flex-direction: column; gap: var(--space-2); }
 .skill-preview-card > ul { margin-block-start: auto; padding-block-start: var(--space-3); }
+.home-section h2 a { transition: color var(--duration-state) ease; }
 
 @media (min-width: 48rem) {
   .home-hero { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
@@ -182,8 +183,12 @@
   .portrait-orbit-inner { --orbit-offset: 0.25turn; }
 
   @media (hover: hover) and (pointer: fine) {
-    .portrait-image { transition: scale var(--duration-overlay) var(--ease-out); }
-    .portrait-board:hover .portrait-image { scale: 1.045; }
+    .portrait-image, .portrait-reticle, .portrait-orbit {
+      transition: scale var(--duration-entrance) var(--ease-out);
+    }
+    .home-portrait:hover .portrait-image { scale: 1.085; }
+    .home-portrait:hover .portrait-orbit { scale: 1.08; }
+    .home-portrait:hover .portrait-reticle { scale: 1.13; }
   }
 }
 

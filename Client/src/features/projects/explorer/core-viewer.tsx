@@ -98,10 +98,9 @@ export function CoreViewer({ model }: { model?: string }) {
   }
 
   return (
-    <section className="core-viewer panel-frame monitor-grid" aria-label={showModel ? '3D project model' : 'Interactive circuit sculpture'}>
+    <section className="core-viewer panel-frame panel-feedback monitor-grid" aria-label={showModel ? '3D project model' : 'Interactive circuit sculpture'}>
       <div className="core-stage" data-ready={ready}>
-        <noscript><CorePoster /></noscript>
-        {status === 'failed' && <CorePoster />}
+        <CorePoster />
         {status === 'loading' && (
           <div className="core-loading" role="status">
             <span className="core-spinner" aria-hidden="true" />

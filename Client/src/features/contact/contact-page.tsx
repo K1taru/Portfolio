@@ -35,7 +35,7 @@ export function ContactPage() {
         </header>
 
         <div className="contact-layout" data-reveal="">
-          <section className="panel-frame panel-pad contact-email" aria-labelledby="contact-email-title">
+          <section className="panel-frame panel-pad panel-feedback contact-email" aria-labelledby="contact-email-title">
             <div>
               <p className="panel-label">Start a conversation</p>
               <h2 id="contact-email-title" className="feature-title mt-3">A good idea starts with hello.</h2>

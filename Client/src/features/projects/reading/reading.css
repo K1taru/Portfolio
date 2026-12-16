@@ -77,6 +77,11 @@
 .project-gallery-thumbnails button[aria-pressed="true"] { border-color: var(--palette-accent); box-shadow: 0 0 0 1px var(--palette-accent); }
 .project-gallery-thumbnails img { object-fit: cover; }
 
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  .project-gallery-thumbnails img { transition: scale var(--duration-overlay) var(--ease-out); }
+  .project-gallery-thumbnails button:hover img { scale: 1.1; }
+}
+
 .evidence-grid { display: grid; gap: var(--space-3); margin-block-start: var(--space-5); }
 .evidence-grid > div { min-width: 0; }
 .evidence-grid dt, .evidence-qualifier { color: var(--palette-muted); font-size: var(--type-small); }

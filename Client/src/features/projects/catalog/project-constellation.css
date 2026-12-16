@@ -114,12 +114,22 @@
   .map-sweep { animation: constellation-scan var(--duration-ambient) linear; }
   .map-connection { animation: constellation-flow var(--duration-ambient) linear; }
   .map-node-point::before { animation: constellation-orbit var(--duration-ambient) var(--ease-out); }
-  .map-node-point { transition: scale var(--duration-press) var(--ease-out); }
-  .map-node:focus-visible .map-node-point { transition: none; }
+  .map-node-point, .map-node-title {
+    transition: scale var(--duration-state) var(--ease-out), translate var(--duration-state) var(--ease-out);
+  }
+  .map-node-point::after {
+    scale: 0.84;
+    transition: opacity var(--duration-state) ease, scale var(--duration-overlay) var(--ease-out);
+  }
+  .map-node[aria-pressed="true"] .map-node-point::after { scale: 1.12; }
+  .map-node:focus-visible :is(.map-node-point, .map-node-title),
+  .map-node:focus-visible .map-node-point::after { transition: none; }
   .map-node:active:not(:disabled, :focus-visible) .map-node-point { scale: var(--press-scale); }
 
   @media (hover: hover) and (pointer: fine) {
-    .map-node:hover:not(:disabled, [aria-pressed="true"], :active) .map-node-point { scale: 1.18; }
+    .map-node:hover:not(:disabled, [aria-pressed="true"], :active, :focus-visible) .map-node-point { scale: 1.27; }
+    .map-node:hover:not(:disabled, :active, :focus-visible) .map-node-title { translate: 0 3px; }
+    .map-node:hover:not(:disabled) .map-node-point::after { scale: 1.12; }
   }
 }
 
@@ -128,7 +138,7 @@
   .map-node:hover:not(:disabled, [aria-pressed="true"]) .map-node-point::after { opacity: 0.45; }
 }
 
-.map-connection, .map-node-point::after { transition: opacity var(--duration-state) ease; }
+.map-connection { transition: opacity var(--duration-state) ease; }
 
 @keyframes constellation-scan {
   0% { stroke-dashoffset: 0.12; }

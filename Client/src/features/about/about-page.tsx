@@ -88,7 +88,7 @@ export function AboutPage() {
             <h2 id="tools-title" className="section-title">Skills and tools</h2>
             <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
               {capabilities.map(({ label, description, skills }) => (
-                <div key={label} className="panel-frame panel-pad">
+                <div key={label} className="panel-frame panel-pad panel-feedback">
                   <h3 className="card-title">{label}</h3>
                   <p className="mt-2 leading-relaxed text-muted">{description}</p>
                   <SkillList skills={skills} label={label} />

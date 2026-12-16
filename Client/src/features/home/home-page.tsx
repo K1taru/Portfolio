@@ -71,7 +71,7 @@ export function HomePage() {
             <p>{about.intro}</p>
             <Link className="text-link" href="/about/">More about me <DirectionIcon /></Link>
           </div>
-          <div className="home-about-story panel-frame panel-pad">
+          <div className="home-about-story panel-frame panel-pad panel-feedback">
             {about.homeOverview.map((paragraph, index) => <p key={paragraph} className={index === 0 ? 'home-about-lead' : undefined}>{paragraph}</p>)}
             <div className="home-about-details" aria-label="At a glance">
               <div><span className="metadata">Based in</span><strong>{person.location}</strong></div>
@@ -91,7 +91,7 @@ export function HomePage() {
           </header>
           <ul className="skill-previews">
             {capabilities.map(({ label, description, skills }) => (
-              <li key={label} className="skill-preview-card panel-frame panel-pad">
+              <li key={label} className="skill-preview-card panel-frame panel-pad panel-feedback">
                 <h3 className="card-title">{label}</h3>
                 <p>{description}</p>
                 <SkillList skills={skills} label={label} />
@@ -122,7 +122,7 @@ export function HomePage() {
         </section>
 
         <section id="contact" className="home-section" aria-labelledby="home-contact-title" data-reveal="">
-          <div className="home-contact panel-frame panel-pad">
+          <div className="home-contact panel-frame panel-pad panel-feedback">
             <div>
               <p className="panel-label">Contact</p>
               <h2 className="section-title" id="home-contact-title">Let’s talk.</h2>
