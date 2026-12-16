@@ -12,6 +12,56 @@
   --color-on-accent: var(--palette-on-accent);
   --color-control: var(--palette-control);
   --color-divider: var(--palette-divider);
+  --color-panel-highlight: var(--panel-highlight);
+  --color-accent-wash: var(--accent-wash);
+}
+
+@custom-variant fine-hover {
+  @media (hover: hover) and (pointer: fine) {
+    &:hover { @slot; }
+  }
+}
+
+@utility transition-state {
+  transition:
+    color var(--duration-state) ease,
+    background-color var(--duration-state) ease,
+    border-color var(--duration-state) ease,
+    opacity var(--duration-state) ease,
+    translate var(--duration-press) var(--ease-out),
+    scale var(--duration-press) var(--ease-out);
+}
+
+@utility press-feedback {
+  @apply motion-safe:active:not-focus-visible:not-disabled:scale-(--press-scale);
+}
+
+@utility panel-feedback {
+  @apply transition-state fine-hover:border-panel-highlight focus-within:border-panel-highlight;
+}
+
+@utility panel-frame {
+  position: relative;
+  min-width: 0;
+  border: 1px solid var(--panel-edge);
+  border-radius: var(--radius-panel);
+  background: var(--surface-gradient);
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: auto -1px -1px auto;
+    width: var(--space-8);
+    height: var(--space-8);
+    border: solid var(--panel-corner);
+    border-width: 0 1px 1px 0;
+    border-end-end-radius: inherit;
+    pointer-events: none;
+  }
+}
+
+@utility animate-entrance {
+  animation: content-enter var(--duration-entrance) var(--ease-out) var(--entrance-delay, 0ms) backwards;
 }
 
 @layer base {
@@ -339,26 +389,6 @@
   background: var(--palette-accent);
 }
 
-.panel-frame {
-  position: relative;
-  min-width: 0;
-  border: 1px solid var(--panel-edge);
-  border-radius: var(--radius-panel);
-  background: var(--surface-gradient);
-}
-
-.panel-frame::after {
-  content: "";
-  position: absolute;
-  inset: auto -1px -1px auto;
-  width: var(--space-8);
-  height: var(--space-8);
-  border: solid var(--panel-corner);
-  border-width: 0 1px 1px 0;
-  border-end-end-radius: inherit;
-  pointer-events: none;
-}
-
 .panel-pad { padding: var(--panel-padding); }
 .panel-label, .metadata {
   font: 500 var(--type-meta)/1.5 var(--meta-font);
@@ -381,13 +411,33 @@
   background-size: var(--space-6) var(--space-6);
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .site-nav-links a:hover { color: var(--palette-ink); background-color: var(--accent-wash); }
-  .section-menu-link:hover { color: var(--palette-ink); background-color: var(--palette-surface); }
-  :is(.button, .icon-button):hover:not(:disabled) { border-color: var(--palette-accent); }
-  .button-primary:hover { border-color: var(--palette-ink); }
-  .icon-button:hover:not(:disabled) { background-color: color-mix(in srgb, var(--palette-accent) 12%, var(--palette-surface)); }
-  .text-link:hover { text-decoration: underline; }
+.site-brand { @apply transition-state fine-hover:text-accent; }
+.site-nav-links a { @apply transition-state fine-hover:bg-accent-wash fine-hover:text-ink; }
+.section-menu-link { @apply transition-state; }
+.section-menu-link:not([aria-current]) { @apply fine-hover:bg-surface fine-hover:text-ink; }
+:is(.button, .icon-button) { @apply transition-state press-feedback; }
+.button:not(:disabled, [aria-pressed="true"]) { @apply fine-hover:border-accent fine-hover:bg-accent-wash; }
+.button-primary:not(:disabled) { @apply fine-hover:border-ink; }
+.icon-button:not(:disabled) { @apply fine-hover:border-accent fine-hover:bg-[color-mix(in_srgb,var(--palette-accent)_12%,var(--palette-surface))]; }
+.text-link { @apply transition-state fine-hover:text-ink fine-hover:underline; }
+.case-prose a { @apply transition-state fine-hover:text-ink; }
+
+@media (prefers-reduced-motion: no-preference) {
+  :is(.page-intro, .reader-header):not(:focus-within),
+  [data-reveal="entered"]:not(:focus-within, :target, :target *, :has(:target), :has(:modal)) {
+    @apply animate-entrance;
+  }
+
+  :is(.button, .text-link, [data-direction-link]) .direction-icon[data-direction] {
+    transition: translate var(--duration-state) var(--ease-out);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    :is(.button, .text-link, [data-direction-link]):hover .direction-icon[data-direction="right"] { translate: 3px; }
+    :is(.button, .text-link):hover .direction-icon[data-direction="left"] { translate: -3px; }
+    :is(.button, .text-link):hover .direction-icon[data-direction="down"] { translate: 0 3px; }
+    :is(.button, .text-link, [data-direction-link]):hover .direction-icon[data-direction="external"] { translate: 2px -2px; }
+  }
 }
 
 ::view-transition { pointer-events: none; }
@@ -398,19 +448,14 @@
 ::view-transition-old(root) { display: none; }
 
 @media (prefers-reduced-motion: no-preference) {
-  ::view-transition-group(.portfolio-page) { animation: none; }
-  ::view-transition-old(.portfolio-page) { animation: page-leave var(--duration-state) ease both; }
-  ::view-transition-new(.portfolio-page) { animation: page-arrive var(--duration-page) var(--ease-out) both; }
+  ::view-transition-group(.portfolio-page),
+  ::view-transition-group(.project-selection) { animation: none; }
+  ::view-transition-old(.portfolio-page),
+  ::view-transition-old(.project-selection) { animation: page-leave var(--duration-state) var(--ease-out) both; }
+  ::view-transition-new(.portfolio-page) { animation: page-enter var(--duration-page) var(--ease-out) both; }
+  ::view-transition-new(.project-selection) { animation: page-arrive var(--duration-state) var(--ease-out) both; }
 
   .site-wordmark > span { transition: opacity var(--duration-state) var(--ease-out); }
-  :is(.site-nav-links a, .section-menu-link, .button, .icon-button) {
-    transition:
-      color var(--duration-state) ease,
-      background-color var(--duration-state) ease,
-      border-color var(--duration-state) ease,
-      scale var(--duration-press) var(--ease-out);
-  }
-  :is(.button, .icon-button):active:not(:disabled) { scale: var(--press-scale); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -422,6 +467,10 @@
 
 @keyframes page-leave { to { opacity: 0; } }
 @keyframes page-arrive { from { opacity: 0; } }
+@keyframes page-enter { from { opacity: 0; translate: 0 var(--enter-distance); } }
+@keyframes content-enter {
+  from { opacity: 0.55; translate: 0 var(--enter-distance); }
+}
 
 .case-prose > * + * { margin-block-start: var(--space-4); }
 .case-prose :is(h2, h3, h4) {

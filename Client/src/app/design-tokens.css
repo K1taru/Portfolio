@@ -15,6 +15,7 @@
     --surface-media: #08171e;
     --panel-edge: #28616a;
     --panel-corner: color-mix(in srgb, var(--palette-accent) 55%, var(--panel-edge));
+    --panel-highlight: color-mix(in srgb, var(--palette-accent) 65%, var(--panel-edge));
     --grid-ink: #34decc0e;
 
     --type-meta: 0.875rem;
@@ -63,7 +64,10 @@
     --duration-state: 160ms;
     --duration-overlay: 220ms;
     --duration-page: 240ms;
+    --duration-entrance: 280ms;
+    --duration-ambient: 4s;
     --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
     --press-scale: 0.97;
+    --enter-distance: 0.5rem;
   }
 }

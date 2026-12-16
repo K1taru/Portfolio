@@ -34,7 +34,7 @@ export function ContactPage() {
           </div>
         </header>
 
-        <div className="contact-layout">
+        <div className="contact-layout" data-reveal="">
           <section className="panel-frame panel-pad contact-email" aria-labelledby="contact-email-title">
             <div>
               <p className="panel-label">Start a conversation</p>
@@ -59,7 +59,7 @@ export function ContactPage() {
 
           <div className="contact-channels">
             {channels.map(({ label, href, action, description }) => (
-              <a key={label} href={href} className="panel-frame panel-pad contact-channel">
+              <a key={label} href={href} className="panel-frame panel-pad panel-feedback press-feedback contact-channel motion-safe:fine-hover:-translate-y-0.5" data-direction-link="">
                 <p className="panel-label">{label}</p>
                 <h2 className="card-title mt-3">{action}</h2>
                 <p className="mt-3 text-muted">{description}</p>
@@ -69,7 +69,7 @@ export function ContactPage() {
           </div>
         </div>
 
-        <section className="contact-brief" aria-labelledby="contact-brief-title">
+        <section className="contact-brief" aria-labelledby="contact-brief-title" data-reveal="">
           <h2 id="contact-brief-title" className="section-title">What’s on your mind?</h2>
           <div>
             <p className="text-muted">A little context helps me understand where I can contribute. When you reach out, feel free to include:</p>

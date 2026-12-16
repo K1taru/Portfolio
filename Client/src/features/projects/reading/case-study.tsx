@@ -11,7 +11,7 @@ import './reading.css'
 
 function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
-    <section id={id} className="reader-section">
+    <section id={id} className="reader-section" data-reveal="">
       <h2 className="section-title">{title}</h2>
       {children}
     </section>

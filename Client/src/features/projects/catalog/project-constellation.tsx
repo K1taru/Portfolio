@@ -1,11 +1,12 @@
 'use client'
 
 import Link from 'next/link'
-import { useState, type ReactNode } from 'react'
+import { useState, ViewTransition, type ReactNode } from 'react'
 import { DirectionIcon } from '@/components/direction-icon'
 import type { CatalogProject } from '../project-content'
 import { projectDomains } from '../project-domains'
 import { projectPath } from '../project-paths'
+import { updateProjectSelection } from '../project-selection'
 import './project-constellation.css'
 
 type Props = {
@@ -68,6 +69,7 @@ export function ProjectConstellation({ projects, visible, target, toolbar }: Pro
               <line key={key} className="map-connection" data-muted={!available.has(from.project.slug) || !available.has(to.project.slug)}
                 x1={from.x} y1={from.y} x2={to.x} y2={to.y} />
             ))}
+            <path className="map-sweep" d="M44 496L836 44" pathLength="1" />
           </svg>
           {nodes.map(({ project, x, y }) => (
             <button
@@ -80,7 +82,7 @@ export function ProjectConstellation({ projects, visible, target, toolbar }: Pro
               aria-label={project.title}
               aria-pressed={selected?.slug === project.slug}
               aria-controls="project-map-details"
-              onClick={() => setInspected(project.slug)}
+              onClick={(event) => updateProjectSelection(() => setInspected(project.slug), event.detail > 0)}
             >
               <span className="map-node-point" aria-hidden="true" />
               <span className="map-node-title">{project.title}</span>
@@ -96,15 +98,17 @@ export function ProjectConstellation({ projects, visible, target, toolbar }: Pro
               </select>
             </label>
             <div id="project-map-details" aria-live="polite" aria-atomic="true">
-              <div key={selected.slug} className="map-inspector-content">
-                <p className="panel-label">{projectDomains[selected.domain]}</p>
-                <h3 className="card-title">{selected.title}</h3>
-                <p className="map-inspector-role">{selected.role} · {selected.year}</p>
-                <p className="map-inspector-summary">{selected.summary}</p>
-                <footer className="panel-actions">
-                  <Link href={projectPath(selected.slug)} className="text-link">Explore project <DirectionIcon /></Link>
-                </footer>
-              </div>
+              <ViewTransition default="none" update="project-selection">
+                <div className="map-inspector-content">
+                  <p className="panel-label">{projectDomains[selected.domain]}</p>
+                  <h3 className="card-title">{selected.title}</h3>
+                  <p className="map-inspector-role">{selected.role} · {selected.year}</p>
+                  <p className="map-inspector-summary">{selected.summary}</p>
+                  <footer className="panel-actions">
+                    <Link href={projectPath(selected.slug)} className="text-link">Explore project <DirectionIcon /></Link>
+                  </footer>
+                </div>
+              </ViewTransition>
             </div>
           </div>
         )}

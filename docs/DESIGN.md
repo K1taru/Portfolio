@@ -4,7 +4,7 @@ The portfolio uses a dark canvas, a subtle grid, and teal accents. Source Sans 3
 
 ## Shared tokens
 
-[Design tokens](../Client/src/app/design-tokens.css) define colors, typography, spacing, proportions, and motion. [Global CSS](../Client/src/app/globals.css) exposes reusable styles and semantic Tailwind colors. Use Tailwind for local composition and feature CSS for selectors specific to a component or layout.
+[Design tokens](../Client/src/app/design-tokens.css) define colors, typography, spacing, proportions, and motion. [Global CSS](../Client/src/app/globals.css) exposes semantic colors and reusable Tailwind utilities. Use these utilities for shared states and local composition. Keep feature-specific animation shapes and selectors with the feature.
 
 | Role | Convention |
 | --- | --- |
@@ -26,8 +26,11 @@ The portfolio uses a dark canvas, a subtle grid, and teal accents. Source Sans 3
 
 | Behavior | Convention |
 | --- | --- |
-| Press and state feedback | 120ms for a subtle press scale and 160ms for color, border, or opacity. Gate hover effects to precise hover-capable pointers. |
-| Route transitions | [PageMotion](../Client/src/components/page-motion.tsx) uses a 160ms fade out and 240ms fade in. Content is visible at first render and while scrolling. |
+| Press and state feedback | Use `transition-state`, `press-feedback`, and `panel-feedback` for controls and cards. Allow 120ms for a subtle press scale and 160ms for color, border, or opacity. Use `fine-hover:` for precise pointers and keep keyboard focus visible. |
+| Route transitions | [PageMotion](../Client/src/components/page-motion.tsx) uses a 160ms fade out and a 240ms fade and rise on entry. The site header remains anchored. |
+| Entrances | Use the 280ms entrance for page intros and opt-in sections. Scrolling reveals each section once. Content is readable from first render, including on direct fragment visits and keyboard focus. |
+| Project selection | Pointer selections can crossfade the preview and map details in 160ms. Keyboard and native select changes update immediately. |
+| Circuit accents | The Home portrait orbits and Projects map sweep and connections run for one four-second pass. Reduced motion uses the static artwork. |
 | Overlays | Use a 220ms ease-out entrance for the certificate dialog. |
 | Carousels and galleries | Pointer-initiated scrolling can be smooth. Keyboard input and reduced-motion preferences use immediate scrolling. |
 | 3D preview | Load the scene lazily and require activation on coarse pointers or narrow viewports. Ambient movement runs only when the scene is visible, the tab is active, and reduced motion is disabled. A static poster covers WebGL failure and the no-script view. |

@@ -78,7 +78,9 @@ export function ProjectGallery({ images, title }: { images: GalleryImage[]; titl
       {isCarousel && <div className="project-gallery-footer">
         <div className="project-gallery-thumbnails" aria-label="Choose a screenshot">
           {images.map((image, index) => (
-            <button key={image.src} type="button" aria-label={`Show screenshot ${index + 1}: ${image.alt}`}
+            <button key={image.src} type="button"
+              className="border border-control opacity-70 transition-state press-feedback fine-hover:border-accent fine-hover:opacity-100 focus-visible:opacity-100 aria-pressed:opacity-100"
+              aria-label={`Show screenshot ${index + 1}: ${image.alt}`}
               aria-pressed={index === activeIndex} onClick={(event) => showImage(index, event.detail > 0)}>
               <Image src={image.src} alt="" fill loader={projectImageLoader(image.width)} draggable={false} sizes="128px" />
             </button>

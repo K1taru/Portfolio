@@ -16,10 +16,11 @@ Use scoped Node test paths so discovery excludes legacy tests under `ARCHIVE/`.
 
 ## Browser coverage
 
-The [Playwright projects](../Client/playwright.config.ts) share the [static server](../scripts/serve.mjs) on loopback port 4173 and use reduced motion by default. Each engine runs both suites.
+The [Playwright projects](../Client/playwright.config.ts) share the [static server](../scripts/serve.mjs) on loopback port 4173 and use reduced motion by default.
 
 - [Desktop flows](../Client/tests/e2e/portfolio.spec.ts) cover project filtering, technical notes, contact navigation and recovery from unknown URLs.
 - [Responsive checks](../Client/tests/e2e/responsive.spec.ts) use touch at 390×844, 768×1024 and 844×390. They check page overflow, navigation, filtering and opening a case study. Resizing around 46rem and 64rem verifies navigation wrapping, keyboard selection and the switch between the project picker and buttons. Firefox uses touch and viewport sizing without mobile emulation. WebKit coverage does not certify Safari on Apple hardware.
+- [Motion checks](../Client/tests/e2e/motion.spec.ts) exercise section entrances and hover and focus feedback with motion enabled, then verify that reduced motion keeps content visible and the ambient artwork still.
 
 Use `npm run test:e2e -- --list` to inspect discovery and `npm run test:e2e -- --project=webkit` to isolate one engine. For UI changes, also exercise the affected flow with keyboard navigation and both motion preferences. See the relevant [module guide](../AGENTS.md#choose-context-by-task) for feature-specific scenarios.
 

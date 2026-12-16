@@ -22,7 +22,7 @@ function CatalogRows({ projects, target }: { projects: CatalogProject[]; target?
   return (
     <ul className="catalog-rows">
       {projects.map(({ slug, title, year, role, summary, repository, domain }) => (
-        <li key={slug} id={slug} className="catalog-row panel-frame panel-pad" data-catalog-target={slug === target ? '' : undefined}>
+        <li key={slug} id={slug} className="catalog-row panel-frame panel-pad panel-feedback" data-catalog-target={slug === target ? '' : undefined} data-reveal="">
           <div className="catalog-meta metadata">
             <time dateTime={String(year)}>{year}</time>
             <span className="panel-label">{projectDomains[domain]}</span>

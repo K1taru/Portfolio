@@ -17,7 +17,6 @@
   cursor: zoom-in;
   aspect-ratio: var(--ratio-media);
   overflow: hidden;
-  border: 1px solid var(--panel-edge);
   border-radius: var(--radius-media);
   background: var(--surface-media);
 }
@@ -86,6 +85,11 @@ html:has(.certificate-dialog[open]) { overflow: hidden; }
 
 @media (prefers-reduced-motion: no-preference) {
   .certificate-dialog[open] { animation: certificate-dialog-in var(--duration-overlay) var(--ease-out) both; }
+
+  @media (hover: hover) and (pointer: fine) {
+    .certificate-thumbnail img { transition: scale var(--duration-overlay) var(--ease-out); }
+    .certificate-thumbnail:hover img { scale: 1.035; }
+  }
 }
 
 @keyframes certificate-dialog-in {

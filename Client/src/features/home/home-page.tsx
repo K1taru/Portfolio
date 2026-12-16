@@ -28,7 +28,7 @@ export function HomePage() {
     <PageMotion>
       <section id="home" className="home-hero" aria-labelledby="home-title">
         <div className="home-intro">
-          <h1 id="home-title" className="page-title home-title">
+          <h1 id="home-title" className="page-title home-title motion-safe:animate-entrance">
             <span className="home-greeting">Hello, I’m</span>{' '}
             <span>{nameParts.join(' ')}</span>{' '}
             <span className="home-name-accent">{lastName}.</span>
@@ -42,12 +42,12 @@ export function HomePage() {
           </div>
         </div>
 
-        <figure className="home-portrait">
+        <figure className="home-portrait motion-safe:animate-entrance [--entrance-delay:55ms]">
           <div className="portrait-grid monitor-grid" aria-hidden="true" />
           <div className="portrait-reticle" aria-hidden="true" />
           <div className="portrait-orbit" aria-hidden="true" />
           <div className="portrait-orbit portrait-orbit-inner" aria-hidden="true" />
-          <div className="portrait-board">
+          <div className="portrait-board border border-[color:var(--panel-edge)] panel-feedback">
             <div className="portrait-window">
               <Image
                 src={profile.portrait.src}
@@ -64,7 +64,7 @@ export function HomePage() {
       </section>
 
       <div>
-        <section id="about" className="home-section home-about" aria-labelledby="home-about-title">
+        <section id="about" className="home-section home-about" aria-labelledby="home-about-title" data-reveal="">
           <div className="home-about-heading">
             <p className="panel-label">The person behind the projects</p>
             <h2 className="section-title" id="home-about-title"><Link href="/about/">About</Link></h2>
@@ -81,7 +81,7 @@ export function HomePage() {
           </div>
         </section>
 
-        <section id="skills" className="home-section" aria-labelledby="home-skills-title">
+        <section id="skills" className="home-section" aria-labelledby="home-skills-title" data-reveal="">
           <header className="home-skills-heading">
             <div>
               <p className="panel-label">What I work with</p>
@@ -101,7 +101,7 @@ export function HomePage() {
           <Link className="text-link" href="/about/#tools">See all skills and tools <DirectionIcon /></Link>
         </section>
 
-        <section id="projects" className="home-section" aria-labelledby="home-projects-title">
+        <section id="projects" className="home-section" aria-labelledby="home-projects-title" data-reveal="">
           <header className="home-work-intro">
             <p className="panel-label">Selected work</p>
             <h2 className="section-title" id="home-projects-title"><Link href={projectsPath} id="project-map">Projects</Link></h2>
@@ -112,7 +112,7 @@ export function HomePage() {
           <Link className="text-link" href={projectsPath}>Browse all projects <DirectionIcon /></Link>
         </section>
 
-        <section id="certifications" className="home-section" aria-labelledby="home-certifications-title">
+        <section id="certifications" className="home-section" aria-labelledby="home-certifications-title" data-reveal="">
           <div>
             <h2 className="section-title" id="home-certifications-title"><Link href="/certifications/">Certifications</Link></h2>
             <p className="overview-note">My collection includes networking coursework, language proficiency, and recognition for academics and student leadership.</p>
@@ -121,7 +121,7 @@ export function HomePage() {
           <Link className="text-link" href="/certifications/">View all certifications <DirectionIcon /></Link>
         </section>
 
-        <section id="contact" className="home-section" aria-labelledby="home-contact-title">
+        <section id="contact" className="home-section" aria-labelledby="home-contact-title" data-reveal="">
           <div className="home-contact panel-frame panel-pad">
             <div>
               <p className="panel-label">Contact</p>

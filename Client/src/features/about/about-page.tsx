@@ -34,13 +34,13 @@ export function AboutPage() {
           width={profile.portrait.width}
           height={profile.portrait.height}
           unoptimized
-          className="profile-image h-auto w-32 max-w-full rounded-[var(--radius-panel)] border border-divider bg-surface sm:w-full"
+          className="profile-image h-auto w-32 max-w-full rounded-[var(--radius-panel)] border border-divider bg-surface panel-feedback sm:w-full"
         />
       </header>
 
       <SectionLayout label="On this page" sections={sections}>
         <div className="grid gap-5 pb-[var(--section-space)]">
-          <section id="experience" className="panel-frame panel-pad grid gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] xl:gap-8" aria-labelledby="experience-title">
+          <section id="experience" className="panel-frame panel-pad grid gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] xl:gap-8" aria-labelledby="experience-title" data-reveal="">
             <div>
               <span id="certifications" aria-hidden="true" className="block" />
               <h2 id="experience-title" className="section-title">Experience</h2>
@@ -72,7 +72,7 @@ export function AboutPage() {
             </div>
           </section>
 
-          <section id="leadership" className="panel-frame panel-pad grid gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] xl:gap-8" aria-labelledby="leadership-title">
+          <section id="leadership" className="panel-frame panel-pad grid gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] xl:gap-8" aria-labelledby="leadership-title" data-reveal="">
             <h2 id="leadership-title" className="section-title">Leadership</h2>
             <ul className="max-w-[var(--prose-width)] space-y-4">
               {leadership.map(({ title, details }) => (
@@ -84,7 +84,7 @@ export function AboutPage() {
             </ul>
           </section>
 
-          <section id="tools" className="py-4" aria-labelledby="tools-title">
+          <section id="tools" className="py-4" aria-labelledby="tools-title" data-reveal="">
             <h2 id="tools-title" className="section-title">Skills and tools</h2>
             <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
               {capabilities.map(({ label, description, skills }) => (
@@ -97,7 +97,7 @@ export function AboutPage() {
             </div>
           </section>
 
-          <section id="roadmap" className="panel-frame panel-pad grid gap-4 xl:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] xl:gap-8" aria-labelledby="interests-title">
+          <section id="roadmap" className="panel-frame panel-pad grid gap-4 xl:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] xl:gap-8" aria-labelledby="interests-title" data-reveal="">
             <h2 id="interests-title" className="section-title">What I’m interested in</h2>
             <p className="max-w-[var(--prose-width)] self-center leading-relaxed text-muted">
               {about.interests}

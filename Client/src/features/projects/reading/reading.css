@@ -70,12 +70,9 @@
   min-block-size: var(--control-size);
   aspect-ratio: var(--ratio-video);
   overflow: hidden;
-  border: 1px solid var(--palette-control);
   border-radius: var(--radius-control);
-  opacity: 0.7;
   background: var(--palette-canvas);
 }
-.project-gallery-thumbnails button:is(:focus-visible, [aria-pressed="true"]) { opacity: 1; }
 .project-gallery-thumbnails button:focus-visible { outline-offset: -3px; }
 .project-gallery-thumbnails button[aria-pressed="true"] { border-color: var(--palette-accent); box-shadow: 0 0 0 1px var(--palette-accent); }
 .project-gallery-thumbnails img { object-fit: cover; }

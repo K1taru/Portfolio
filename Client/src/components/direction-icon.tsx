@@ -7,7 +7,7 @@ const paths = {
 
 export function DirectionIcon({ direction = 'right' }: { direction?: keyof typeof paths }) {
   return (
-    <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" className="direction-icon">
+    <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" className="direction-icon" data-direction={direction}>
       <path d={paths[direction]} stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   )

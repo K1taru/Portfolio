@@ -51,13 +51,5 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .contact-channel:hover { border-color: var(--palette-accent); }
   .contact-channel:hover .contact-channel-action { text-decoration: underline; text-underline-offset: 0.24em; }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .contact-channel {
-    transition: border-color var(--duration-state) ease, scale var(--duration-press) var(--ease-out);
-  }
-  .contact-channel:active { scale: var(--press-scale); }
 }

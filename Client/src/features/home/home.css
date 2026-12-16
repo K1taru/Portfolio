@@ -92,7 +92,6 @@
   position: relative;
   width: 69%;
   padding: var(--space-2);
-  border: 1px solid var(--panel-edge);
   border-radius: var(--radius-panel);
   background: var(--surface-gradient);
   box-shadow: 0 18px 48px #030d1370;
@@ -177,3 +176,15 @@
 @media (hover: hover) and (pointer: fine) {
   .home-section h2 a:hover { color: var(--palette-accent); }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .portrait-orbit { animation: portrait-orbit-arrive var(--duration-ambient) var(--ease-out); }
+  .portrait-orbit-inner { --orbit-offset: 0.25turn; }
+
+  @media (hover: hover) and (pointer: fine) {
+    .portrait-image { transition: scale var(--duration-overlay) var(--ease-out); }
+    .portrait-board:hover .portrait-image { scale: 1.045; }
+  }
+}
+
+@keyframes portrait-orbit-arrive { from { rotate: var(--orbit-offset, -0.25turn); } }

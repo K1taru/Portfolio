@@ -112,13 +112,17 @@
   .mobile-project-picker, .core-activate { display: none; }
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .project-picker button:hover:not([aria-pressed="true"]) { background-color: var(--palette-surface); }
-}
-
 @media (prefers-reduced-motion: no-preference) {
   .core-spinner { animation: core-loading-spin 800ms linear infinite; }
   .core-stage[data-ready="true"] canvas { animation: page-arrive var(--duration-overlay) var(--ease-out) both; }
+
+  @media (hover: hover) and (pointer: fine) {
+    .preview-media img, .project-picker button > span {
+      transition: scale var(--duration-overlay) var(--ease-out), translate var(--duration-state) var(--ease-out);
+    }
+    .project-visual:hover img { scale: 1.035; }
+    .project-picker button:hover:not([aria-pressed="true"]) > span { translate: 3px; }
+  }
 }
 
 @keyframes core-loading-spin { to { transform: rotate(1turn); } }

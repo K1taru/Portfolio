@@ -32,9 +32,9 @@ export function CertificateCard({ image, slug, title, issuer, date, compact = fa
   }
 
   return (
-    <article className={`panel-frame panel-pad certificate-card${compact ? ' certificate-card-compact' : ''}`}>
+    <article className={`panel-frame panel-pad panel-feedback certificate-card${compact ? ' certificate-card-compact' : ''}`}>
       {image ? (
-        <a href={image.file} className="certificate-thumbnail" onClick={open} aria-haspopup="dialog" aria-label={`Enlarge certificate for ${title}`}>
+        <a href={image.file} className="certificate-thumbnail border border-[color:var(--panel-edge)] transition-state fine-hover:border-accent" onClick={open} aria-haspopup="dialog" aria-label={`Enlarge certificate for ${title}`}>
           <Image src={image.thumbnail} alt="" fill unoptimized loading="lazy" />
         </a>
       ) : (
