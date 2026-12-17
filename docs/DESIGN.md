@@ -26,7 +26,7 @@ The portfolio uses a dark canvas, a subtle grid, and teal accents. Source Sans 3
 
 | Behavior | Convention |
 | --- | --- |
-| Press and state feedback | Use `transition-state`, `press-feedback`, and `panel-feedback`. Use the 260ms hover curve for reversible motion and 120ms for press. Draw navigation indicators and move card highlights and corners while keeping the hover area steady. Keep focus outlines visible and drop decorative movement under reduced motion. |
+| Press and state feedback | Use `transition-state`, `press-feedback`, and `panel-feedback`. Use the 260ms hover curve for reversible motion and 120ms for press. Use border colors and animated corners for panel hover. Draw navigation indicators and keep the hover area steady. Keep focus outlines visible and drop decorative movement under reduced motion. |
 | Route transitions | [PageMotion](../Client/src/components/page-motion.tsx) uses a 160ms fade out and a 280ms fade, rise, and scale on entry. The site header remains anchored. |
 | Entrances | Use the 280ms entrance for page intros and opt-in sections. Use `data-reveal-group` on a reveal container to bring in its immediate children with short overlapping delays. Scrolling reveals each section once. Content is readable from first render, including on direct fragment visits and keyboard focus. |
 | Skills | On fine-pointer hover, lift the chip surface and turn the tool icon together. Keep the list item in place so hover stays steady at the edge. Use the shared skill list on Home and About. |
@@ -34,6 +34,6 @@ The portfolio uses a dark canvas, a subtle grid, and teal accents. Source Sans 3
 | Circuit accents | The Home portrait orbits and Projects map sweep and connections run for one four-second pass. Reduced motion uses the static artwork. |
 | Overlays | Use a 280ms fade, rise, and scale for pointer-opened certificate dialogs with a fading backdrop. Keyboard activation opens immediately. |
 | Carousels and galleries | Pointer-initiated scrolling can be smooth. Keyboard input and reduced-motion preferences use immediate scrolling. |
-| 3D preview | Keep the art centered within the stage and size the renderer to the canvas content box. Load the scene lazily and require activation on coarse pointers or narrow viewports. The centered glow and sculpture respond to fine-pointer hover. Ambient movement runs only when the scene is visible, the tab is active, and reduced motion is disabled. A static poster covers activation, loading, WebGL failure, and the no-script view. |
+| 3D preview | Keep the art centered within the stage and size the renderer to the canvas content box. Load the scene lazily and require activation on coarse pointers or narrow viewports. Ambient movement runs only when the scene is visible, the tab is active, and reduced motion is disabled. A static poster covers activation, loading, WebGL failure, and the no-script view. |
 
 Use motion to confirm an action or help visitors track a change. Keep repeated selection immediate, use opacity and transform for transitions, and honor reduced motion. See [App shell](app-shell.md) for implementation ownership and [Testing](testing.md) for verification.

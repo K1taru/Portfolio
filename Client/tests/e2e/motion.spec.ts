@@ -32,6 +32,7 @@ test.describe('portfolio motion', () => {
     const border = await channel.evaluate((element) => getComputedStyle(element).borderTopColor)
     await channel.hover()
     await expect(channel).not.toHaveCSS('border-top-color', border)
+    expect(await channel.evaluate((element) => getComputedStyle(element, '::before').content)).toBe('none')
     await expect(channel.locator('.direction-icon')).toHaveCSS('translate', '3px -3px')
     await page.mouse.move(0, 0)
     await expect(channel.locator('.direction-icon')).toHaveCSS('translate', 'none')
@@ -39,6 +40,46 @@ test.describe('portfolio motion', () => {
     await page.keyboard.press('Shift+Tab')
     await expect(channel).toBeFocused()
     await expect(channel).toHaveCSS('outline-style', 'solid')
+  })
+
+  test('loops the gallery forward by one slide and keeps dragging and keyboard controls available', async ({ page }) => {
+    await page.goto('/projects/cookeat/')
+    const gallery = page.locator('.project-gallery')
+    const track = gallery.locator('.project-gallery-track')
+    const first = gallery.getByRole('button', { name: /^Show screenshot 1:/ })
+    const second = gallery.getByRole('button', { name: /^Show screenshot 2:/ })
+    const last = gallery.getByRole('button', { name: /^Show screenshot 5:/ })
+    await expect(track).toHaveAttribute('data-loop', '')
+    await last.press('Enter')
+    await expect(last).toHaveAttribute('aria-pressed', 'true')
+    await track.evaluate((element) => {
+      const start = element.scrollLeft
+      function recordWrap() {
+        if (element.scrollLeft <= start + 4) return
+        element.setAttribute('data-forward-wrap', '')
+        element.removeEventListener('scroll', recordWrap)
+      }
+      element.addEventListener('scroll', recordWrap)
+    })
+    await gallery.getByRole('button', { name: 'Show next screenshot' }).click()
+    await expect(track).toHaveAttribute('data-forward-wrap', '')
+    await expect(first).toHaveAttribute('aria-pressed', 'true')
+    await expect.poll(() => track.evaluate((element) => Math.round(element.scrollLeft / element.clientWidth))).toBe(1)
+
+    await track.scrollIntoViewIfNeeded()
+    const box = (await track.boundingBox())!
+    const x = box.x + box.width * 0.65
+    const y = box.y + box.height * 0.5
+    await page.mouse.move(x, y)
+    await page.mouse.down()
+    await page.mouse.move(x - box.width * 0.25, y, { steps: 8 })
+    await page.mouse.up()
+    await expect(second).toHaveAttribute('aria-pressed', 'true')
+
+    await track.press('ArrowLeft')
+    await expect(first).toHaveAttribute('aria-pressed', 'true')
+    await track.press('ArrowLeft')
+    await expect(last).toHaveAttribute('aria-pressed', 'true')
   })
 
   test('keeps ambient and entrance motion off at reduced motion', async ({ page }) => {

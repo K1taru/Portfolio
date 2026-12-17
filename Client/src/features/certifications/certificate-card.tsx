@@ -8,10 +8,9 @@ import './certifications.css'
 
 export type CertificateCardProps = Credential & {
   image?: { file: string; thumbnail: string }
-  compact?: boolean
 }
 
-export function CertificateCard({ image, slug, title, issuer, date, compact = false }: CertificateCardProps) {
+export function CertificateCard({ image, slug, title, issuer, date }: CertificateCardProps) {
   const dialog = useRef<HTMLDialogElement>(null)
   const trigger = useRef<HTMLAnchorElement>(null)
 
@@ -33,7 +32,7 @@ export function CertificateCard({ image, slug, title, issuer, date, compact = fa
   }
 
   return (
-    <article className={`panel-frame panel-pad panel-feedback certificate-card${compact ? ' certificate-card-compact' : ''}`}>
+    <article className="panel-frame panel-feedback certificate-card">
       {image ? (
         <a href={image.file} className="certificate-thumbnail border border-[color:var(--panel-edge)] transition-state press-feedback fine-hover:border-accent" onClick={open} aria-haspopup="dialog" aria-label={`Enlarge certificate for ${title}`}>
           <Image src={image.thumbnail} alt="" fill unoptimized loading="lazy" />
@@ -46,17 +45,14 @@ export function CertificateCard({ image, slug, title, issuer, date, compact = fa
         </div>
       )}
       <header className="certificate-card-heading">
+        <h3 className="card-title">
+          {image ? <a href={image.file} className="heading-link" onClick={open} aria-haspopup="dialog">{title}</a> : title}
+        </h3>
         <p className="panel-label">{issuer}</p>
-        <h3 className="card-title">{title}</h3>
       </header>
       <dl className="certificate-details">
         <div><dt className="metadata">Issued</dt><dd>{date}</dd></div>
       </dl>
-      {image && <footer className="panel-actions">
-        <a href={image.file} className="text-link" onClick={open} aria-haspopup="dialog">
-          View certificate<span className="sr-only"> for {title}</span> <DirectionIcon />
-        </a>
-      </footer>}
 
       {image && <dialog
         ref={dialog}

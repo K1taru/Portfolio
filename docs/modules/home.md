@@ -18,7 +18,7 @@ At build time, Home combines profile data, About copy, skills, the project list,
 
 ## Behavior and constraints
 
-Preserve the hero’s link to `#projects`, the Skills link to `/about/#tools`, and the Contact link to `/contact/`. Keep section IDs stable for direct fragment links, including the existing `#project-map` anchor. The explorer can be absent when there are no published projects.
+Preserve the hero’s link to `#projects`, the Skills link to `/about/#tools`, and the “Let’s talk” and hero contact links to `/contact/`. Keep section IDs stable for direct fragment links, including the existing `#project-map` anchor. The explorer can be absent when there are no published projects.
 
 ## Common development tasks
 

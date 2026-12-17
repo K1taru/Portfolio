@@ -419,41 +419,24 @@
 .section-menu-link { @apply transition-state press-feedback; }
 .section-menu-link:not([aria-current]) { @apply fine-hover:bg-surface fine-hover:text-ink; }
 :is(.button, .icon-button, .picker-select) { @apply transition-state press-feedback; }
-.button:not(:disabled, [aria-pressed="true"]) { @apply fine-hover:border-accent fine-hover:bg-accent-wash; }
+.button:not(:disabled, [aria-pressed="true"]) { @apply fine-hover:border-accent; }
 .button-primary:not(:disabled) { @apply fine-hover:border-ink; }
-.icon-button:not(:disabled) { @apply fine-hover:border-accent fine-hover:bg-[color-mix(in_srgb,var(--palette-accent)_12%,var(--palette-surface))]; }
+.icon-button:not(:disabled) { @apply fine-hover:border-accent; }
 .picker-select:not(:disabled) { @apply fine-hover:border-accent; }
 .text-link { @apply transition-state press-feedback fine-hover:text-ink; }
 :is(.case-prose a, .inline-link) { @apply transition-state fine-hover:text-ink; }
 
-.panel-frame.panel-feedback::before,
-:is(.button, .icon-button):not(:disabled)::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity var(--duration-state) ease;
+.heading-link {
+  text-decoration: underline 1px var(--palette-muted);
+  text-underline-offset: 0.18em;
+  @apply transition-state;
 }
-
-.panel-frame.panel-feedback::before {
-  background:
-    linear-gradient(112deg, transparent 18%, var(--accent-wash) 46%, transparent 74%),
-    radial-gradient(ellipse at top left, var(--accent-wash), transparent 68%);
-  box-shadow: inset 0 1px var(--panel-highlight);
-}
-
-:is(.button, .icon-button):not(:disabled)::before {
-  background: linear-gradient(115deg, transparent, #edfffb24, transparent);
-}
+.heading-link:focus-visible { text-decoration-color: currentColor; }
 
 :where(.button, .icon-button, .site-nav-links a, .section-menu-link) { position: relative; }
-.panel-frame.panel-feedback:has(:focus-visible)::before { opacity: 0.65; transition: none; }
 
 @media (hover: hover) and (pointer: fine) {
-  .panel-frame.panel-feedback:hover::before,
-  :is(.button, .icon-button):hover:not(:disabled)::before { opacity: 1; }
+  .heading-link:hover { color: var(--palette-accent); text-decoration-color: currentColor; }
   .section-menu-link:hover { border-inline-start-color: var(--palette-accent); }
   .text-link:hover { text-decoration-color: currentColor; }
 }
@@ -473,27 +456,12 @@
   }
 
   @media (hover: hover) and (pointer: fine) {
-    .panel-frame.panel-feedback::before {
-      translate: -14%;
-      scale: 0.72 1;
-      transition:
-        opacity var(--duration-overlay) ease,
-        translate var(--duration-entrance) var(--ease-hover),
-        scale var(--duration-entrance) var(--ease-hover);
-    }
     .panel-frame.panel-feedback::after {
       transform-origin: right bottom;
       transition: scale var(--duration-entrance) var(--ease-hover);
     }
     .panel-frame.panel-feedback:hover::after { scale: 1.28; }
-    .panel-frame.panel-feedback:is(:hover, :has(:focus-visible))::before { translate: 0; scale: 1; }
-    .panel-frame.panel-feedback:has(:focus-visible)::before { transition: none; }
 
-    :is(.button, .icon-button):not(:disabled)::before {
-      scale: 0.65 1;
-      transition: scale var(--duration-hover) var(--ease-hover), opacity var(--duration-state) ease;
-    }
-    :is(.button, .icon-button):hover:not(:disabled)::before { scale: 1; }
     :is(.button, .icon-button, .picker-select):hover:not(:active, :disabled, :focus-visible) { scale: 1.035; }
 
     :is(.site-nav-links a, .section-menu-link):not([aria-current])::after {

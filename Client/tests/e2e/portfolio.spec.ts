@@ -43,6 +43,43 @@ test('find contact details from the main navigation', { tag: '@desktop' }, async
   await expect(page.getByRole('link', { name: /Explore my GitHub/ })).toHaveAttribute('href', 'https://github.com/K1taru')
 })
 
+test('open project case studies and Contact from their headings', async ({ page }) => {
+  await page.goto('/#projects')
+  await page.locator('#preview-title').getByRole('link', { name: 'AyuDirect' }).click()
+  await expect(page).toHaveURL('/projects/ayudirect/')
+
+  await page.goto('/projects/')
+  await page.locator('#project-map-details').getByRole('link', { name: 'AyuDirect' }).click()
+  await expect(page).toHaveURL('/projects/ayudirect/')
+
+  await page.goto('/projects/')
+  await page.getByRole('heading', { level: 2, name: 'MDSystem' }).getByRole('link').click()
+  await expect(page).toHaveURL('/projects/mdsystem/')
+
+  await page.goto('/#contact')
+  await page.getByRole('link', { name: 'Let’s talk.' }).click()
+  await expect(page).toHaveURL('/contact/')
+})
+
+test('open certificates from the Home title and Certifications thumbnail', async ({ page }) => {
+  await page.goto('/#certifications')
+  const title = page.getByRole('heading', { name: /^Python Django/ }).getByRole('link')
+  await title.press('Enter')
+  const dialog = page.getByRole('dialog', { name: /^Python Django/ })
+  await expect(dialog).toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect(dialog).toBeHidden()
+  await expect(title).toBeFocused()
+
+  await page.goto('/certifications/')
+  await expect(page.getByRole('link', { name: /^View certificate/ })).toHaveCount(0)
+  const thumbnail = page.getByRole('link', { name: /^Enlarge certificate for Python Django/ })
+  await thumbnail.click()
+  await expect(dialog).toBeVisible()
+  await dialog.getByRole('button', { name: /^Close Python Django/ }).click()
+  await expect(thumbnail).toBeFocused()
+})
+
 test('recover from an unknown project URL', { tag: '@desktop' }, async ({ page }) => {
   const response = await page.goto('/projects/unknown-playwright-project/')
   expect(response?.status()).toBe(404)

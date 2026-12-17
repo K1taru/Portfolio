@@ -125,7 +125,7 @@ export function HomePage() {
           <div className="home-contact panel-frame panel-pad panel-feedback">
             <div>
               <p className="panel-label">Contact</p>
-              <h2 className="section-title" id="home-contact-title">Let’s talk.</h2>
+              <h2 className="section-title" id="home-contact-title"><Link className="heading-link" href="/contact/">Let’s talk.</Link></h2>
               <p className="home-contact-copy">Get in touch about projects or roles in software engineering, applied machine learning, or data science.</p>
             </div>
             <ContactLinks includeEmail />

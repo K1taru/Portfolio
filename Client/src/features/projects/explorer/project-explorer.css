@@ -130,7 +130,6 @@
 
 @media (hover: hover) and (pointer: fine) {
   .project-picker button:hover { color: var(--palette-accent); }
-  .core-stage:hover::before { opacity: 0.9; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -139,11 +138,6 @@
   .core-stage canvas:focus-visible { transition: none; }
 
   @media (hover: hover) and (pointer: fine) {
-    .core-stage::before {
-      scale: 0.93;
-      transition: scale var(--duration-entrance) var(--ease-hover), opacity var(--duration-overlay) ease;
-    }
-    .core-stage:hover::before { scale: 1.16; }
     .preview-media img {
       transition: scale var(--duration-entrance) var(--ease-hover), translate var(--duration-entrance) var(--ease-hover);
     }

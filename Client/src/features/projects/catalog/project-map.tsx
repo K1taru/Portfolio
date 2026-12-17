@@ -28,7 +28,7 @@ function CatalogRows({ projects, target }: { projects: CatalogProject[]; target?
             <span className="panel-label">{projectDomains[domain]}</span>
           </div>
           <div>
-            <h2 className="card-title">{title}</h2>
+            <h2 className="card-title"><Link className="heading-link" href={projectPath(slug)}>{title}</Link></h2>
             <p className="catalog-role">{role}</p>
           </div>
           <p className="catalog-summary">{summary}</p>

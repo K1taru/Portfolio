@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type Poin
 import { DirectionIcon } from '@/components/direction-icon'
 import { CertificateCard, type CertificateCardProps } from './certificate-card'
 
-export function CertificationCarousel({ credentials }: { credentials: Omit<CertificateCardProps, 'compact'>[] }) {
+export function CertificationCarousel({ credentials }: { credentials: CertificateCardProps[] }) {
   const track = useRef<HTMLUListElement>(null)
   const drag = useRef<{ id: number; x: number; scrollLeft: number } | null>(null)
   const [atStart, setAtStart] = useState(true)
@@ -92,7 +92,7 @@ export function CertificationCarousel({ credentials }: { credentials: Omit<Certi
       >
         {credentials.map((credential) => (
           <li key={credential.slug} className="certification-carousel-item">
-            <CertificateCard {...credential} compact />
+            <CertificateCard {...credential} />
           </li>
         ))}
       </ul>

@@ -102,7 +102,9 @@ export function ProjectConstellation({ projects, visible, target, toolbar }: Pro
               <ViewTransition default="none" update="project-selection">
                 <div className="map-inspector-content">
                   <p className="panel-label">{projectDomains[selected.domain]}</p>
-                  <h3 className="card-title">{selected.title}</h3>
+                  <h3 className="card-title">
+                    <Link className="heading-link" href={projectPath(selected.slug)}>{selected.title}</Link>
+                  </h3>
                   <p className="map-inspector-role">{selected.role} · {selected.year}</p>
                   <p className="map-inspector-summary">{selected.summary}</p>
                   <footer className="panel-actions">

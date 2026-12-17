@@ -39,15 +39,15 @@ Projects lets visitors discover work by domain, preview projects on Home, and re
 
 ### Catalog and map
 
-[Catalog components](../../Client/src/features/projects/catalog/) render a map and project list from the same records. The `domain` query filters visible projects. A recognized project fragment takes precedence so the target row remains available. Preserve text links, selection semantics, and announced details as the map changes.
+[Catalog components](../../Client/src/features/projects/catalog/) render a map and project list from the same records. The map inspector and catalog row titles link to their case studies. The `domain` query filters visible projects. A recognized project fragment takes precedence so the target row remains available. Preserve text links, selection semantics, and announced details as the map changes.
 
 ### Homepage explorer
 
-[Explorer components](../../Client/src/features/projects/explorer/) use a button list or narrow-screen select. A project with a still preview and no model shows its image and caption. Other projects use the lazy 3D viewer with a model or the built-in core scene. Preserve the case study link regardless of visual loading or failure. See [Design](../DESIGN.md#motion) for motion and fallback behavior.
+[Explorer components](../../Client/src/features/projects/explorer/) use a button list or narrow-screen select. The selected project’s title links to its case study. A project with a still preview and no model shows its image and caption. Other projects use the lazy 3D viewer with a model or the built-in core scene. Preserve the case study link regardless of visual loading or failure. See [Design](../DESIGN.md#motion) for motion and fallback behavior.
 
 ### Case studies, notes, and galleries
 
-[Reading components](../../Client/src/features/projects/reading/) render case study sections, technical notes, Markdown, galleries, and retirement notices. Preserve related note links and fragment targets when changing sections. Keep meaningful image descriptions and dimensions, caption tracks for authored video, and accessible gallery controls.
+[Reading components](../../Client/src/features/projects/reading/) render case study sections, technical notes, Markdown, galleries, and retirement notices. Multi-image galleries loop in either direction with the arrows, keyboard, or swipes. Preserve related note links and fragment targets when changing sections. Keep meaningful image descriptions and dimensions, caption tracks for authored video, and accessible gallery controls.
 
 ## Common development tasks
 
